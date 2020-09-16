@@ -2,49 +2,57 @@ from tkinter import *
 
 root = Tk()
 root.geometry('600x600')
-root.after( 2000, lambda : check_pass())
 
-edit = Tk()
-edit.geometry('100x100')
 
 frame1 = Frame( root)
 frame1.place( anchor = 'c', relx = .5, rely = .45)
 
+y = False
 def check_pass():
-	print((entry1.get()).isalnum(),(entry2.get()).isalnum())
-	if (entry1.get()).isalnum() == False and (entry2.get()).isalnum() == False:
+	global y
+	if y == 1:
+		print('bye')
+
+	elif (entry1.get()).isalnum() == False and (entry2.get()).isalnum() == False:
 		print('hi')
+		var1.set('Please enter password below')
 		label1.config( bg = '#f0f0f0')
+		y = False
 		root.after( 2000, lambda : check_pass())
 
 	elif (entry1.get()).isalnum() == False or (entry2.get()).isalnum() == False:
+		print('hiy')
 		var1.set('Please type passwords on both entry boxes')
 		label1.config( bg = '#f0f0f0')
+		y = False
 		root.after( 2000, lambda : check_pass())
 
 	elif entry1.get() == entry2.get():
+		print('hit')
 		var1.set('Passwords match!')
 		label1.config( bg = 'light green')
+		y = True
 		root.after( 2000, lambda : check_pass())
-		return True
 
 	else:
+		print('hie')
 		var1.set('Passwords do not match')
 		label1.config( bg = 'pink')
+		y = False
 		root.after( 2000, lambda : check_pass())
 
 
 def confirm_pass():
-
-	if check_pass() == True:
+	global y
+	if y == True:
+		print('confirmed')
+		y = 1
 		pass
-
 
 	else:
 		pass
 
-
-x=0
+x = 0
 def show_pass():
 	global x
 	if x == 0:
@@ -56,55 +64,145 @@ def show_pass():
 		var3.set('Show password')
 		x = 0
 
-def place():
-	eval((name.get())).grid( row = tuple(eval(row.get()))[0], column = tuple(eval(row.get()))[1])
-	print(str(name.get()), tuple(eval(row.get())))
+z =  0
+def change_frame():
+	global z
+	global y
+	if z == 1:
+		label1.grid_remove()
+		email_label.grid_remove()
+		password_label.grid_remove()
+		entry1.grid_remove()
+		entry2.grid_remove()
+		email.grid_remove()
+		button1.grid_remove()
+		button2.grid_remove()
+		button3.grid_remove()
+		comlabel.grid_remove()
+		email_label1.grid_remove()
+		email1.grid_remove()
+		cemail.grid_remove()
+		lbutton.grid_remove()
+
+		qlabel.grid()
+		listbox1.grid()
+		cbutton.grid()
+		y = 1
+		z = 0
+
+	elif listbox1.get(ACTIVE) == 'Create password':
+		qlabel.grid_remove()
+		listbox1.grid_remove()
+		cbutton.grid_remove()
+
+		label1.grid()
+		password_label.grid()
+		entry1.grid()
+		entry2.grid()
+		email_label.grid()
+		email.grid()
+		button1.grid()
+		button2.grid()
+		button3.grid()
+		y = False
+		z = 1
+		check_pass()
+
+	elif listbox1.get(ACTIVE) == 'Generate password':
+		qlabel.grid_remove()
+		listbox1.grid_remove()
+		cbutton.grid_remove()
+
+		comlabel.grid( row = 0, column = 0, columnspan = 2)
+		email_label1.grid()
+		email1.grid()
+		cemail.grid()
+		lbutton.grid()
+		y = False
+		z = 1
+
+	else:
+		pass
+
+
+
+qlabel = Label( frame1, text = 'Select one option below and confirm')
+qlabel.grid( row = 0, column = 0, columnspan =3)
+
+listbox1 = Listbox( frame1, selectbackground = 'light green',selectforeground = 'black', height = 2, width = 34)
+listbox1.grid( row = 1, column = 0)
+listbox1.insert( END, 'Create password')
+listbox1.insert( END, 'Generate password')
+
+cbutton = Button( frame1, text = 'Confirm', command = lambda : change_frame(), width = 28)
+cbutton.grid( row = 2, column = 0)
 
 var1 = StringVar()
 var1.set('Please enter password below')
-var2 = StringVar()
-var2.set('Confirm Password:')
 var3 = StringVar()
-var3.set('Show password:')
+var3.set('Show password')
 
 label1 = Label( frame1, textvariable = var1, pady = 2, width = 32, height = 1)
 label1.grid( row = 0, column = 0, columnspan =2)
+label1.grid_remove()
 
-email_label = Label( frame1, text = 'Email ID:')
-email_label.grid( row = 3, column =0, sticky = W+E)
-
-password_label = Label( frame1, text = 'Password:') 
-password_label.grid( row = 1 , column = 0, sticky = W+E, rowspan = 2)
-
-
-
+password_label = Label( frame1, text = 'Password:')
+password_label.grid( row = 1 , column = 0, sticky = W+E, rowspan = 2) 
+password_label.grid_remove()
 
 entry1 = Entry( frame1 ,show = '*')
 entry1.grid( row = 1, column = 1)
+entry1.grid_remove()
 
 entry2 = Entry( frame1 ,show = '*')
 entry2.grid( row = 2, column = 1)
+entry2.grid_remove()
+
+email_label = Label( frame1, text = 'Email ID:')
+email_label.grid( row = 3, column =0, sticky = W+E)
+email_label.grid_remove()
 
 email = Entry( frame1)
 email.grid( row = 3, column = 1)
+email.grid_remove()
 
-button1 = Button( frame1, textvariable = var2, activebackground = 'yellow', command = lambda : check_pass(), width =30)
+button1 = Button( frame1, text = 'Confirm', activebackground = 'yellow', command = lambda : confirm_pass(), width =30)
 button1.grid( row = 4, column = 0, columnspan = 2)
+button1.grid_remove()
 
 button2 = Button( frame1, textvariable = var3, activebackground = 'yellow', command = lambda : show_pass(), width = 30)
 button2.grid( row =  5, column = 0, columnspan = 2)
+button2.grid_remove()
 
-button3 = Button( frame1, text = 'Close Program', command = lambda : exit())
-button3.grid( row =  6, column = 0)
+button3 = Button( frame1, text = '← Go back', command = lambda : change_frame(), width = 30)
+button3.grid( row = 6, column = 0, columnspan = 2)
+button3.grid_remove()
 
-name = Entry( edit)
-name.grid( row = 0, column = 0)
 
-row = Entry( edit)
-row.grid( row = 1, column = 0)
+comlabel = Label( frame1, text = 'Enter your email below', pady = 2, width = 32, height = 1)
+comlabel.grid( row = 0, column = 0, columnspan = 2)
+comlabel.grid_remove()
 
-widgetplacer = Button( edit, text = 'Confirm placement', command = lambda : place())
-widgetplacer.grid( row = 2, column = 0)
+email_label1 = Label( frame1, text = 'Email ID:')
+email_label1.grid( row = 1, column = 0, sticky = W+E)
+email_label1.grid_remove()
+
+email1 = Entry( frame1)
+email1.grid( row = 1, column = 1)
+email1.grid_remove()
+
+cemail = Button( frame1, text = 'Confirm', command = lambda : confirm_pass(), width = 30)
+cemail.grid( row = 2, column = 0, columnspan = 2)
+cemail.grid_remove()
+
+
+lbutton = Button( frame1, text = '← Go back', command = lambda : change_frame(), width = 30)
+lbutton.grid( row = 3, column = 0, columnspan = 2)
+lbutton.grid_remove()
+
 
 root.mainloop()
-edit.mainloop()
+
+
+
+
