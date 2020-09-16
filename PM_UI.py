@@ -2,6 +2,7 @@ from tkinter import *
 
 root = Tk()
 root.geometry('600x600')
+root.title('PasswordManager')
 
 
 frame1 = Frame( root)
@@ -69,6 +70,7 @@ def change_frame():
 	global z
 	global y
 	if z == 1:
+		y = 1
 		label1.grid_remove()
 		email_label.grid_remove()
 		password_label.grid_remove()
@@ -87,7 +89,7 @@ def change_frame():
 		qlabel.grid()
 		listbox1.grid()
 		cbutton.grid()
-		y = 1
+		
 		z = 0
 
 	elif listbox1.get(ACTIVE) == 'Create password':
@@ -126,7 +128,7 @@ def change_frame():
 
 
 
-qlabel = Label( frame1, text = 'Select one option below and confirm')
+qlabel = Label( frame1, text = 'Select one option', anchor = 'w')
 qlabel.grid( row = 0, column = 0, columnspan =3)
 
 listbox1 = Listbox( frame1, selectbackground = 'light green',selectforeground = 'black', height = 2, width = 34)
@@ -142,7 +144,7 @@ var1.set('Please enter password below')
 var3 = StringVar()
 var3.set('Show password')
 
-label1 = Label( frame1, textvariable = var1, pady = 2, width = 32, height = 1)
+label1 = Label( frame1, textvariable = var1, pady = 2, width = 32, anchor = 'w')
 label1.grid( row = 0, column = 0, columnspan =2)
 label1.grid_remove()
 
