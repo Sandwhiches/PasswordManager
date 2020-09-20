@@ -1,10 +1,18 @@
 from tkinter import *
-root = Tk()
-root.title('PasswordManager')
-root.geometry('400x400')
-root.configure( bg = 'black')
+login = Tk()
+login.title('PasswordManager')
+login.geometry('400x400')
+login.configure( bg = 'black')
 
-frame1 = Frame( root, bg = 'black')
+
+def confirm():
+	# fetch pass from db, check pass
+
+	import PM_APP.py
+
+
+# login menu
+frame1 = Frame( login, bg = 'black')
 frame1.place( anchor = 'c', relx = .5, rely = .45)
 
 pass_label = Label( frame1, text = 'Enter your password', anchor = 'w', width =30, bg = 'black', fg = 'white')
@@ -16,7 +24,13 @@ password.grid( row = 1, column = 0, columnspan = 2,pady = 5, ipady = 3, sticky =
 bforget = Button( frame1, text = 'Forgot password?', relief = FLAT, anchor = 'w', bg = 'black', fg = '#1ed760')
 bforget.grid( row = 4, column = 0,rowspan = 4, ipady = 6, sticky = W+E+N+S)
 
-bnext = Button( frame1, text = 'Next', bg = '#1ed760', fg = 'black')
+bnext = Button( frame1, text = 'Next', bg = '#1ed760', fg = 'black', command = lambda : confirm())
 bnext.grid( row = 4, column = 1,rowspan = 4, sticky = W+E+N+S)
 
-root.mainloop()
+
+
+
+
+
+
+login.mainloop()

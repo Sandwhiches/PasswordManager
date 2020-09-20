@@ -4,57 +4,81 @@ root = Tk()
 root.geometry('600x600')
 root.title('PasswordManager')
 
-
 frame1 = Frame( root)
 frame1.place( anchor = 'c', relx = .5, rely = .45)
 
+
+
+#  a seamless recursive type function to check password 
 y = False
 def check_pass():
 	global y
+	print('y')
 	if y == 1:
-		print('bye')
+		pass
 
 	elif (entry1.get()).isalnum() == False and (entry2.get()).isalnum() == False:
-		print('hi')
+
 		var1.set('Please enter password below')
 		label1.config( bg = '#f0f0f0')
 		y = False
 		root.after( 2000, lambda : check_pass())
 
 	elif (entry1.get()).isalnum() == False or (entry2.get()).isalnum() == False:
-		print('hiy')
+
 		var1.set('Please type passwords on both entry boxes')
 		label1.config( bg = '#f0f0f0')
 		y = False
 		root.after( 2000, lambda : check_pass())
 
 	elif entry1.get() == entry2.get():
-		print('hit')
+
 		var1.set('Passwords match!')
 		label1.config( bg = 'light green')
 		y = True
 		root.after( 2000, lambda : check_pass())
 
 	else:
-		print('hie')
+
 		var1.set('Passwords do not match')
 		label1.config( bg = 'pink')
 		y = False
 		root.after( 2000, lambda : check_pass())
 
-
+# confirm for create menu
 def confirm_pass():
 	global y
 	if y == True:
-		print('confirmed')
+		# add password and gmail to db here
+
+		root.destroy()
+		import PM_PASSCHECK.py # new window
+		
+		
 		y = 1
 		pass
 
 	else:
 		pass
 
+
+# add separate confirm_pass() for generate menu here
+
+
+
+
+
+# add function to confirm email here
+
+
+
+
+
+
+
+# hide and show pass
 x = 0
-def show_pass():
+def show_pass(): 
 	global x
 	if x == 0:
 		entry1.config(show = '')
@@ -65,10 +89,12 @@ def show_pass():
 		var3.set('Show password')
 		x = 0
 
+#changing screen
 z =  0
 def change_frame():
 	global z
 	global y
+	# main menu
 	if z == 1:
 		y = 1
 		label1.grid_remove()
@@ -93,6 +119,7 @@ def change_frame():
 		z = 0
 
 	elif listbox1.get(ACTIVE) == 'Create password':
+		# screen to create pass and enter email
 		qlabel.grid_remove()
 		listbox1.grid_remove()
 		cbutton.grid_remove()
@@ -111,6 +138,7 @@ def change_frame():
 		check_pass()
 
 	elif listbox1.get(ACTIVE) == 'Generate password':
+		# screen to send auto-generated pass to email, enter email
 		qlabel.grid_remove()
 		listbox1.grid_remove()
 		cbutton.grid_remove()
@@ -127,7 +155,7 @@ def change_frame():
 		pass
 
 
-
+# main menu
 qlabel = Label( frame1, text = 'Select one option', anchor = 'w')
 qlabel.grid( row = 0, column = 0, columnspan =3)
 
@@ -139,6 +167,7 @@ listbox1.insert( END, 'Generate password')
 cbutton = Button( frame1, text = 'Confirm', command = lambda : change_frame(), width = 28)
 cbutton.grid( row = 2, column = 0)
 
+# create pass menu
 var1 = StringVar()
 var1.set('Please enter password below')
 var3 = StringVar()
@@ -180,7 +209,7 @@ button3 = Button( frame1, text = '← Go back', command = lambda : change_frame(
 button3.grid( row = 6, column = 0, columnspan = 2)
 button3.grid_remove()
 
-
+# generate pass menu
 comlabel = Label( frame1, text = 'Enter your email below', pady = 2, width = 32, height = 1)
 comlabel.grid( row = 0, column = 0, columnspan = 2)
 comlabel.grid_remove()
