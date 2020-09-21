@@ -1,4 +1,15 @@
 from tkinter import *
+import sqlite3
+
+conn = sqlite3.connect('mainpwds.db')
+c = conn.cursor()
+
+# c.execute('''CREATE TABLE emapwds (
+# 		email text,
+# 		password text, 
+# 		PRIMARY KEY (email))
+# 		''')
+
 
 root = Tk()
 root.geometry('600x600')
@@ -50,9 +61,20 @@ def confirm_pass():
 	global y
 	if y == True:
 		# add password and gmail to db here
+		c.execute('''INSERT INTO emapwds (
+			email,password)  
+			VALUES(?,?)''', 
+			( email.get(), entry1.get()))
+
+		c.execute('''SELECT * FROM emapwds''')
+
+		conn.commit()
+
+		print(c.fetchall())
+		conn.close()
 
 		root.destroy()
-		import PM_PASSCHECK.py # new window
+		import PM_PASSCHECK # new window
 		
 		
 		y = 1

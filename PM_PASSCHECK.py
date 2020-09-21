@@ -1,4 +1,12 @@
 from tkinter import *
+import sqlite3
+
+conn = sqlite3.connect('mainpwds.db')
+c = conn.cursor()
+c.execute('''SELECT * FROM emapwds''')
+pwd = c.fetchall()[0][1]
+
+
 login = Tk()
 login.title('PasswordManager')
 login.geometry('400x400')
@@ -7,15 +15,23 @@ login.configure( bg = 'black')
 
 def confirm():
 	# fetch pass from db, check pass
+	global pwd
+	if pwd == password.get():
+		conn.close()
+		login.destroy()
+		import PM_APP
+	else:
+		var1.set('Wrong password, try again')
 
-	import PM_APP.py
 
+var1 = StringVar()
+var1.set('Enter your password')
 
 # login menu
 frame1 = Frame( login, bg = 'black')
 frame1.place( anchor = 'c', relx = .5, rely = .45)
 
-pass_label = Label( frame1, text = 'Enter your password', anchor = 'w', width =30, bg = 'black', fg = 'white')
+pass_label = Label( frame1, textvariable = var1, anchor = 'w', width =30, bg = 'black', fg = 'white')
 pass_label.grid( row = 0, column = 0, columnspan =2)
 
 password = Entry( frame1, width = 30, show = '*', highlightthickness = 1, highlightbackground = '#1ed760')
