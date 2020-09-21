@@ -1,5 +1,8 @@
 from tkinter import *
 import sqlite3
+from PM_UI import y
+
+print(y)
 
 conn = sqlite3.connect('mainpwds.db')
 c = conn.cursor()

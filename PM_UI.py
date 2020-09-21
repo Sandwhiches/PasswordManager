@@ -13,9 +13,10 @@ c = conn.cursor()
 
 root = Tk()
 root.geometry('600x600')
+root.configure( bg = 'black')
 root.title('PasswordManager')
 
-frame1 = Frame( root)
+frame1 = Frame( root, bg = 'black')
 frame1.place( anchor = 'c', relx = .5, rely = .45)
 
 
@@ -31,28 +32,28 @@ def check_pass():
 	elif (entry1.get()).isalnum() == False and (entry2.get()).isalnum() == False:
 
 		var1.set('Please enter password below')
-		label1.config( bg = '#f0f0f0')
+		label1.config( fg = 'white')
 		y = False
 		root.after( 2000, lambda : check_pass())
 
 	elif (entry1.get()).isalnum() == False or (entry2.get()).isalnum() == False:
 
 		var1.set('Please type passwords on both entry boxes')
-		label1.config( bg = '#f0f0f0')
+		label1.config( fg = 'white')
 		y = False
 		root.after( 2000, lambda : check_pass())
 
 	elif entry1.get() == entry2.get():
 
 		var1.set('Passwords match!')
-		label1.config( bg = 'light green')
+		label1.config( fg = 'light green')
 		y = True
 		root.after( 2000, lambda : check_pass())
 
 	else:
 
 		var1.set('Passwords do not match')
-		label1.config( bg = 'pink')
+		label1.config( fg = 'red')
 		y = False
 		root.after( 2000, lambda : check_pass())
 
@@ -68,17 +69,11 @@ def confirm_pass():
 
 		c.execute('''SELECT * FROM emapwds''')
 
-		conn.commit()
-
 		print(c.fetchall())
 		conn.close()
 
 		root.destroy()
 		import PM_PASSCHECK # new window
-		
-		
-		y = 1
-		pass
 
 	else:
 		pass
@@ -133,6 +128,7 @@ def change_frame():
 		email1.grid_remove()
 		cemail.grid_remove()
 		lbutton.grid_remove()
+		recur_email_label.grid_remove()
 
 		qlabel.grid()
 		listbox1.grid()
@@ -150,6 +146,7 @@ def change_frame():
 		password_label.grid()
 		entry1.grid()
 		entry2.grid()
+		recur_email_label.grid()
 		email_label.grid()
 		email.grid()
 		button1.grid()
@@ -165,7 +162,7 @@ def change_frame():
 		listbox1.grid_remove()
 		cbutton.grid_remove()
 
-		comlabel.grid( row = 0, column = 0, columnspan = 2)
+		comlabel.grid()
 		email_label1.grid()
 		email1.grid()
 		cemail.grid()
@@ -178,16 +175,16 @@ def change_frame():
 
 
 # main menu
-qlabel = Label( frame1, text = 'Select one option', anchor = 'w')
-qlabel.grid( row = 0, column = 0, columnspan =3)
+qlabel = Label( frame1, text = 'Select one option', anchor = 'w', width = 36, bg = 'black', fg = '#1ed760')
+qlabel.grid( row = 0, column = 0, columnspan = 2)
 
-listbox1 = Listbox( frame1, selectbackground = 'light green',selectforeground = 'black', height = 2, width = 34)
-listbox1.grid( row = 1, column = 0)
+listbox1 = Listbox( frame1, selectbackground = 'white',selectforeground = 'black', height = 2, width = 30, bg = 'black', fg = 'white', highlightthickness = 1, highlightbackground = '#1ed760')
+listbox1.grid( row = 1, column = 0, pady = (0, 5), sticky = W+E)
 listbox1.insert( END, 'Create password')
 listbox1.insert( END, 'Generate password')
 
-cbutton = Button( frame1, text = 'Confirm', command = lambda : change_frame(), width = 28)
-cbutton.grid( row = 2, column = 0)
+cbutton = Button( frame1, text = 'Confirm', command = lambda : change_frame(), width = 30, bg = '#1ed760', fg = 'white')
+cbutton.grid( row = 2, column = 0, ipady = 3, sticky = W+E)
 
 # create pass menu
 var1 = StringVar()
@@ -195,62 +192,68 @@ var1.set('Please enter password below')
 var3 = StringVar()
 var3.set('Show password')
 
-label1 = Label( frame1, textvariable = var1, pady = 2, width = 32, anchor = 'w')
+label1 = Label( frame1, textvariable = var1, width = 32, anchor = 'w', bg = 'black', fg = 'white')
 label1.grid( row = 0, column = 0, columnspan =2)
 label1.grid_remove()
 
-password_label = Label( frame1, text = 'Password:')
+password_label = Label( frame1, text = 'Password:', bg = 'black', fg = 'white')
 password_label.grid( row = 1 , column = 0, sticky = W+E, rowspan = 2) 
 password_label.grid_remove()
 
-entry1 = Entry( frame1 ,show = '*')
-entry1.grid( row = 1, column = 1)
+entry1 = Entry( frame1 ,show = '*', highlightthickness = 1, highlightbackground = '#1ed760')
+entry1.grid( row = 1, column = 1, sticky = W+E, ipady = 3)
 entry1.grid_remove()
 
-entry2 = Entry( frame1 ,show = '*')
-entry2.grid( row = 2, column = 1)
+entry2 = Entry( frame1 ,show = '*', highlightthickness = 1, highlightbackground = '#1ed760')
+entry2.grid( row = 2, column = 1, sticky = W+E, ipady = 3)
 entry2.grid_remove()
 
-email_label = Label( frame1, text = 'Email ID:')
-email_label.grid( row = 3, column =0, sticky = W+E)
+recur_email_label = Label( frame1, text = 'Please enter email below',width = 32, anchor = 'w', bg = 'black', fg = 'white')
+recur_email_label.grid( row = 3, column = 0, columnspan = 2, pady = (5, 0))
+recur_email_label.grid_remove()
+
+email_label = Label( frame1, text = 'Email ID:', bg = 'black', fg = 'white')
+email_label.grid( row = 4, column =0, sticky = W+E, pady = (0, 8))
 email_label.grid_remove()
 
-email = Entry( frame1)
-email.grid( row = 3, column = 1)
+email = Entry( frame1, highlightthickness = 1, highlightbackground = '#1ed760')
+email.grid( row = 4, column = 1, sticky = W+E, ipady = 3, pady = (0, 8))
 email.grid_remove()
 
-button1 = Button( frame1, text = 'Confirm', activebackground = 'yellow', command = lambda : confirm_pass(), width =30)
-button1.grid( row = 4, column = 0, columnspan = 2)
-button1.grid_remove()
-
-button2 = Button( frame1, textvariable = var3, activebackground = 'yellow', command = lambda : show_pass(), width = 30)
-button2.grid( row =  5, column = 0, columnspan = 2)
+button2 = Button( frame1, textvariable = var3, activebackground = 'yellow', command = lambda : show_pass(),bg = '#1ed760', fg = 'white', width = 30)
+button2.grid( row = 5, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
 button2.grid_remove()
 
-button3 = Button( frame1, text = '← Go back', command = lambda : change_frame(), width = 30)
-button3.grid( row = 6, column = 0, columnspan = 2)
+button1 = Button( frame1, text = 'Confirm', activebackground = 'yellow', command = lambda : confirm_pass(),bg = '#1ed760', fg = 'white', width =30)
+button1.grid( row =  6, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
+button1.grid_remove()
+
+
+
+button3 = Button( frame1, text = '← Go back', command = lambda : change_frame(),bg = 'black', fg = '#1ed760', width = 30, relief = FLAT)
+button3.grid( row = 7, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
 button3.grid_remove()
 
 # generate pass menu
-comlabel = Label( frame1, text = 'Enter your email below', pady = 2, width = 32, height = 1)
+comlabel = Label( frame1, text = 'Enter your email below', pady = 2, width = 32, anchor = 'w', bg = 'black', fg = 'white')
 comlabel.grid( row = 0, column = 0, columnspan = 2)
 comlabel.grid_remove()
 
-email_label1 = Label( frame1, text = 'Email ID:')
+email_label1 = Label( frame1, text = 'Email ID:', bg = 'black', fg = 'white')
 email_label1.grid( row = 1, column = 0, sticky = W+E)
 email_label1.grid_remove()
 
-email1 = Entry( frame1)
-email1.grid( row = 1, column = 1)
+email1 = Entry( frame1, highlightthickness = 1, highlightbackground = '#1ed760')
+email1.grid( row = 1, column = 1, sticky = W+E, ipady = 3, pady = (0, 5))
 email1.grid_remove()
 
-cemail = Button( frame1, text = 'Confirm', command = lambda : confirm_pass(), width = 30)
-cemail.grid( row = 2, column = 0, columnspan = 2)
+cemail = Button( frame1, text = 'Confirm', command = lambda : confirm_pass(),bg = '#1ed760', fg = 'white', width = 30)
+cemail.grid( row = 2, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
 cemail.grid_remove()
 
 
-lbutton = Button( frame1, text = '← Go back', command = lambda : change_frame(), width = 30)
-lbutton.grid( row = 3, column = 0, columnspan = 2)
+lbutton = Button( frame1, text = '← Go back', command = lambda : change_frame(),bg = 'black', fg = '#1ed760', width = 30, relief = FLAT)
+lbutton.grid( row = 3, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
 lbutton.grid_remove()
 
 
