@@ -67,8 +67,61 @@ def show_users():
 
     conn.close()
 
+def checkpass(passwd):
+    try:
+        # connecting to our database
+        conn = sqlite3.connect('mainpwds.db')
+        c = conn.cursor()
+        # fetching all the users
+        print(check_active(), show_users())
+        c.execute(f"select Passwd from Email_Password where User_acc_name = '{check_active()}'")
+        result = c.fetchall()[0][0]
+        print(result, passwd)
+        conn.close()
+        if result == passwd:
+            return True
+        else:
+            return False
 
+    except Error as e:
+        print('Error:', e)
 
+    conn.close()
+
+def activeuser(user):
+    try:
+        # connecting to our database
+        conn = sqlite3.connect('mainpwds.db')
+        c = conn.cursor()
+        # fetching all the users
+        c.execute('drop table if exists Active_user')
+        conn.commit()
+        c.execute('''create table Active_user(
+                User_name text
+                )''')
+        conn.commit()
+        c.execute(f"insert into Active_user values('{user}')")
+        conn.commit()
+
+    except Error as e:
+        print('Error1:', e)
+
+    conn.close()
+
+def check_active():
+    try:
+        # connecting to our database
+        conn = sqlite3.connect('mainpwds.db')
+        c = conn.cursor()
+        # fetching all the users
+        c.execute('select * from Active_user')
+        result = c.fetchall()[0][0]
+        return result
+
+    except Error as e:
+        print('Error:', e)
+
+    conn.close()    
 
 
 def create_user_pass_table(User_acc_name):

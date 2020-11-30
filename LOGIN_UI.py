@@ -1,5 +1,5 @@
 from tkinter import *
-from creatingdb import show_users
+from creatingdb import show_users, activeuser
 
 root = Tk()
 root.geometry('800x600')
@@ -8,8 +8,10 @@ def changeframe():
     root.destroy()
     import PM_UI
 
-
-
+def login():
+    root.destroy()
+    activeuser(show_users()[0][1])
+    import PM_PASSCHECK
 
 
 
@@ -38,6 +40,9 @@ if count == 0:
     sign_in.grid(row = 0, column = 0)
     # sign_in.pack()
 
+else:
+    log_in = Button(frame2, text = f'Welcome back to {show_users()[0][1]}', command = login, font = ('Helvetica', 10))
+    log_in.grid(row = 0, column = 0)
 
 
 

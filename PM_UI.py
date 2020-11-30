@@ -1,8 +1,6 @@
 from tkinter import *
-import sqlite3
+from creatingdb import add_user, activeuser
 
-conn = sqlite3.connect('mainpwds.db')
-c = conn.cursor()
 
 
 
@@ -57,16 +55,8 @@ def confirm_pass():
 	global y
 	if y == True:
 		# add password and gmail to db here
-		c.execute('''INSERT INTO emapwds (
-			email,password)  
-			VALUES(?,?)''', 
-			( email.get(), entry1.get()))
-
-		c.execute('''SELECT * FROM emapwds''')
-
-		print(c.fetchall())
-		conn.close()
-
+		add_user(entry1.get(), username2.get(), email.get())
+		activeuser(username2.get())
 		root.destroy()
 		import PM_PASSCHECK # new window
 
@@ -250,6 +240,10 @@ button1.grid_remove()
 button3 = Button( frame1, text = '← Go back', command = lambda : change_frame(),bg = 'black', fg = '#1ed760', width = 30, relief = FLAT)
 button3.grid( row = 9, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
 button3.grid_remove()
+
+
+
+
 
 # generate pass menu
 comlabel = Label( frame1, text = 'Enter your email below', pady = 2, width = 32, anchor = 'w', bg = 'black', fg = 'white')
