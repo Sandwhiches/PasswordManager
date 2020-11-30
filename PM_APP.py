@@ -1,4 +1,5 @@
 import mysql.connector as sqlcon
+from creatingdb import check_active
 from tkinter import *
 from tabulate import tabulate
 
@@ -11,7 +12,7 @@ loop = loop.split('\n')
 
 root = Tk()
 root.geometry('800x600')
-root.title('PasswordManager')
+root.title(f'PasswordManager-User-{check_active()}')
 
 labelframe = LabelFrame(root, text = 'Add-Password', font = ('helevetica', 10))
 labelframe.pack(side = LEFT, fill = BOTH, expand = YES)
@@ -30,35 +31,15 @@ mylist = Listbox(root, yscrollcommand = scrollbar.set, xscrollcommand = scrollba
 
 
 for i in loop[2:-1]:
-    mylist.insert(END, i)
-    # mylist.insert(END, '...............................................................................................')
-    mylist.insert(END, '--------------------------------------------------------------------------------------------')
-    # mylist.insert(END, '_____________________________________________________________________________________________')
+    # mylist.insert(END, 'big brain')
+    # mylist.insert(END, i)
+    mylist.insert(END, ' ')
+    # mylist.insert(END, '--------------------------------------------------------------------------------------------')
+    mylist.insert(END, '_____________________________________________________________________________________________')
 
 mylist.pack(side = RIGHT, fill = BOTH, ipadx = 200)
 scrollbar.config(command = mylist.yview)
 scrollbar1.config(command = mylist.xview)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -77,31 +58,74 @@ website = Entry(labelframe , show = '*', highlightthickness = 1, highlightbackgr
 website.grid(row = 3, column = 0, ipady = 2, columnspan = 3)
 
 userlabel1 = Label(labelframe, text = 'Username', width = 32, anchor = 'w')
-userlabel1.grid(row = 4, column = 0, columnspan = 3)
+userlabel1.grid(row = 4, column = 0, columnspan = 2)
 
 username = Entry(labelframe, highlightthickness= 1, highlightbackground = '#1ed760', width = 36)
 username.grid(row = 5, column = 0, ipady = 2, columnspan = 3)
 
 urllabel = Label(labelframe, text = 'URL', width = 32, anchor = 'w')
-urllabel.grid(row = 6, column = 0, columnspan = 3)
+urllabel.grid(row = 6, column = 0, columnspan = 2)
 
 url = Entry(labelframe, highlightthickness = 1, highlightbackground = '#1ed760', width = 36)
 url.grid( row = 7, column = 0, ipady = 2, columnspan = 3)
 
 passlabel = Label(labelframe, text = 'Password', width = 32, anchor = 'w')
-passlabel.grid(row = 8, column = 0, columnspan = 3)
+passlabel.grid(row = 8, column = 0, columnspan = 2)
 
 password = Entry(labelframe, highlightthickness = 1, highlightbackground = '#1ed760', width = 36)
 password.grid( row = 9, column = 0, ipady = 2, columnspan = 3)
 
 clear = Button(labelframe, text = 'Clear')
-clear.grid( row = 10, column = 0, ipady = 6, pady = (5,0), ipadx = 40)
+clear.grid( row = 10, column = 0, ipady = 3, pady = (5,0), ipadx = 37, sticky = E)
+# clear.grid( row = 10, column = 0, ipady = 5, pady = (5,0), ipadx = 37)
 
 bnext = Button(labelframe, text = 'Confirm', command = lambda : confirm())
-bnext.grid( row = 10, column = 1, ipady = 6,pady = (5,0), ipadx = 29)
+bnext.grid(row = 10, column = 1, ipady = 3,pady = (5,0), ipadx = 30, sticky = W+E)
+# bnext.grid(row = 10, column = 1, ipady = 5,pady = (5,0), ipadx = 30)
 
-removlabel = Label(labelframe, text = 'Remove-Record', anchor = W, width = 32)
+removlabel = Label(labelframe, text = '-Remove-Record-----------------------------------------', font = ('helevetica', 10), anchor = W, width = 32)
+removlabel.grid(row = 11, column = 0, columnspan = 3, pady = (5,2)) 
 
+instruct = Label(labelframe, text = 'Highlight Record to be Removed', width = 32, anchor = W)
+instruct.grid(row = 12, column = 0, columnspan =2)
+
+instruct = Label(labelframe, text = 'Current selection is ___', width = 32, anchor = W)
+instruct.grid(row = 13, column = 0, columnspan =2)
+
+confirmdel = Button(labelframe, text = 'Confirm', width = 32)
+confirmdel.grid(row = 14, column = 0, columnspan = 3, ipady = 3)
+
+
+
+
+removlabel = Label(labelframe, text = '-Search-Record------------------------------------------', font = ('helevetica', 10), anchor = W, width = 32)
+removlabel.grid(row = 15, column = 0, columnspan = 3, pady = (5,2)) 
+
+instruct = Label(labelframe, text = 'Username', width = 32, anchor = W)
+instruct.grid(row = 16, column = 0, columnspan =2)
+
+username = Entry(labelframe, highlightthickness= 1, highlightbackground = '#1ed760', width = 36)
+username.grid(row = 17, column = 0, ipady = 2, columnspan = 3)
+
+
+
+
+
+
+
+
+
+removlabel = Label(labelframe, text = '-More-Options--------------------------------------------', font = ('helevetica', 10), anchor = W, width = 32)
+removlabel.grid(row = 18, column = 0, columnspan = 3, pady = (5,2)) 
+
+confirmdel = Button(labelframe, text = 'Reload Records', width = 32)
+confirmdel.grid(row = 19, column = 0, columnspan = 3, ipady = 3)
+
+confirmdel = Button(labelframe, text = 'Change Color Theme', width = 32)
+confirmdel.grid(row = 20, column = 0, columnspan = 3, ipady = 3)
+
+confirmdel = Button(labelframe, text = 'Change Font', width = 32)
+confirmdel.grid(row = 21, column = 0, columnspan = 3, ipady = 3)
 
 
 conn.close()
