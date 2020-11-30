@@ -12,6 +12,7 @@ print(loop)
 
 root = Tk()
 root.geometry('800x600')
+root.title('PasswordManager')
 
 labelframe = LabelFrame(root, text = 'Add-Password', font = ('helevetica', 10))
 labelframe.pack(side = LEFT, fill = BOTH, expand = YES)
@@ -19,12 +20,15 @@ labelframe.pack(side = LEFT, fill = BOTH, expand = YES)
 welcome = Label(root, text = loop[0], font = ('Courier New', 10), anchor = 'w')
 welcome.pack(fill = BOTH)
 
+scrollbar1 = Scrollbar(root, orient='horizontal')
+scrollbar1.pack(fill = BOTH, side = BOTTOM)
+
 scrollbar = Scrollbar(root)
 scrollbar.pack(side = RIGHT, fill = Y)
-mylist = Listbox(root, yscrollcommand = scrollbar.set, font = ('Courier New', 10))
-# for passwd in show_passwds():
-#    mylist.insert(END, f'{passwd[0]}\t{passwd[1]}\t{passwd[2]}\t{passwd[3]}\t{passwd[4]}')
-# for i in range(400): mylist.insert(END, i)
+mylist = Listbox(root, yscrollcommand = scrollbar.set, xscrollcommand = scrollbar1.set, font = ('Courier New', 10))
+
+
+
 for i in loop[2:-1]:
     mylist.insert(END, i)
     # mylist.insert(END, '...............................................................................................')
@@ -33,6 +37,7 @@ for i in loop[2:-1]:
 
 mylist.pack(side = RIGHT, fill = BOTH, ipadx = 200)
 scrollbar.config(command = mylist.yview)
+scrollbar1.config(command = mylist.xview)
 
 
 
