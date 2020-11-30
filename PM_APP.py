@@ -64,7 +64,7 @@ scrollbar1.config(command = mylist.xview)
 
 
 
-emaillabel = Label(labelframe, text = 'Registered email', width = 32, anchor = 'w')
+emaillabel = Label(labelframe, text = 'Registered email', width = 32, anchor = W)
 emaillabel.grid(row = 0, column = 0, columnspan =2)
 
 email = Entry(labelframe, highlightthickness = 1, highlightbackground = '#1ed760', width = 36)
@@ -94,21 +94,13 @@ passlabel.grid(row = 8, column = 0, columnspan = 3)
 password = Entry(labelframe, highlightthickness = 1, highlightbackground = '#1ed760', width = 36)
 password.grid( row = 9, column = 0, ipady = 2, columnspan = 3)
 
-clear = Button( labelframe, text = 'Clear')
+clear = Button(labelframe, text = 'Clear')
 clear.grid( row = 10, column = 0, ipady = 6, pady = (5,0), ipadx = 40)
 
-bnext = Button( labelframe, text = 'Confirm', command = lambda : confirm())
+bnext = Button(labelframe, text = 'Confirm', command = lambda : confirm())
 bnext.grid( row = 10, column = 1, ipady = 6,pady = (5,0), ipadx = 29)
 
-
-
-
-
-# frame1 = Frame(labelframe, bg = 'black')
-# frame1.grid(row = 11, column = 0, columnspan = 3, rowspan = 10, ipady = 100)
-
-# labelframe1 = LabelFrame(frame1, text = 'Remove-Password', font = ('helevetica', 10))
-# labelframe1.pack(side = LEFT, fill = BOTH, expand = YES)
+removlabel = Label(labelframe, text = 'Remove-Record', anchor = W, width = 32)
 
 
 

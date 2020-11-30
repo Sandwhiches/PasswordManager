@@ -35,7 +35,7 @@ frame2.place(anchor = 'c', relx = .5, rely = .5)
 # amount of windows
 count = len(show_users())
 print(count)
-if count == 0:
+if count == None or count == 0:
     sign_in = Button(frame2, text = 'Click here to create your account' , font = ('Helvetica', 10), command = changeframe)
     sign_in.grid(row = 0, column = 0)
     # sign_in.pack()
