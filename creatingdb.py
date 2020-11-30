@@ -121,7 +121,7 @@ def check_active():
     except Error as e:
         print('Error:', e)
 
-    conn.close()    
+    conn.close()
 
 
 def create_user_pass_table(User_acc_name):
@@ -161,13 +161,13 @@ def insert_password(Passwd, User_acc_name, Registered_email = None, Site_app = N
     conn.close()
 
 
-def show_passwds(User_acc_name):
+def show_passwds():
     try:
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # fetching passwords
-        c.execute(f'select * from {User_acc_name}')
+        c.execute(f'select * from {check_active()}')
         result = c.fetchall()
         conn.close()
         return result

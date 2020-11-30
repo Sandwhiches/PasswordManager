@@ -12,7 +12,7 @@ login.configure( bg = 'black')
 def confirm():
 	# fetch pass from db, check pass
 	if checkpass(password.get()):
-		login.destroy
+		login.destroy()
 		import PM_APP
 	else:
 		var1.set('Wrong password, try again')
