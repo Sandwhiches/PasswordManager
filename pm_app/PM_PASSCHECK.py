@@ -1,13 +1,11 @@
 from tkinter import *
 import sqlite3
-from PM_UI import y
 
-print(y)
 
 conn = sqlite3.connect('mainpwds.db')
 c = conn.cursor()
 c.execute('''SELECT * FROM emapwds''')
-pwd = c.fetchall()[0][1]
+pwd = c.fetchall()
 
 
 login = Tk()
