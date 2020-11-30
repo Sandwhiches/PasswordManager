@@ -59,28 +59,35 @@ scrollbar.config(command = mylist.yview)
 
 
 
-label1 = Label(labelframe, text = 'Enter your Registered email', width = 32, anchor = 'w')
-label1.grid(row = 0, column = 0, columnspan =2)
+emaillabel = Label(labelframe, text = 'Registered email', width = 32, anchor = 'w')
+emaillabel.grid(row = 0, column = 0, columnspan =2)
 
-entry1 = Entry(labelframe , show = '*', highlightthickness = 1, highlightbackground = '#1ed760')
-entry1.grid(row = 1, column = 0, sticky = W+E, ipady = 3, columnspan = 3)
+email = Entry(labelframe, highlightthickness = 1, highlightbackground = '#1ed760', width = 36)
+email.grid(row = 1, column = 0, ipady = 2, columnspan = 3)
 
+weblabel = Label(labelframe, text = 'Website', width = 32, anchor = 'w')
+weblabel.grid(row = 2, column = 0, columnspan =2)
 
-entry2 = Entry(labelframe , show = '*', highlightthickness = 1, highlightbackground = '#1ed760')
-entry2.grid(row = 2, column = 0, sticky = W+E, ipady = 3, columnspan = 3)
+website = Entry(labelframe , show = '*', highlightthickness = 1, highlightbackground = '#1ed760', width = 36)
+website.grid(row = 3, column = 0, ipady = 2, columnspan = 3)
 
-recur_email_label = Label(labelframe, text = 'Please enter email below', width = 32, anchor = 'w')
-recur_email_label.grid(row = 3, column = 0, columnspan = 3, pady = (5, 0))
+userlabel1 = Label(labelframe, text = 'Username', width = 32, anchor = 'w')
+userlabel1.grid(row = 4, column = 0, columnspan = 3)
 
-email = Entry(labelframe, highlightthickness= 1, highlightbackground = '#1ed760')
-email.grid(row = 4, column = 0, sticky = W+E, ipady = 3, pady = (0, 8), columnspan = 3)
+username = Entry(labelframe, highlightthickness= 1, highlightbackground = '#1ed760', width = 36)
+username.grid(row = 5, column = 0, ipady = 2, columnspan = 3)
 
-userlabel1 = Label(labelframe, text = 'Enter your Username below', pady = 2, width = 32, anchor = 'w')
-userlabel1.grid(row = 5, column = 0, columnspan = 3)
+urllabel = Label(labelframe, text = 'URL', width = 32, anchor = 'w')
+urllabel.grid(row = 6, column = 0, columnspan = 3)
 
-username2 = Entry(labelframe, highlightthickness = 1, highlightbackground = '#1ed760')
-username2.grid( row = 6, column = 0, sticky = W+E, ipady = 3, pady = (0, 5), columnspan = 3)
+url = Entry(labelframe, highlightthickness = 1, highlightbackground = '#1ed760', width = 36)
+url.grid( row = 7, column = 0, ipady = 2, columnspan = 3)
 
+passlabel = Label(labelframe, text = 'Password', width = 32, anchor = 'w')
+passlabel.grid(row = 8, column = 0, columnspan = 3)
+
+password = Entry(labelframe, highlightthickness = 1, highlightbackground = '#1ed760', width = 36)
+password.grid( row = 9, column = 0, ipady = 2, columnspan = 3)
 
 
 
