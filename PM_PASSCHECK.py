@@ -1,27 +1,18 @@
 from tkinter import *
-import sqlite3
-from PM_UI import y
+from creatingdb import checkpass
 
-print(y)
-
-conn = sqlite3.connect('mainpwds.db')
-c = conn.cursor()
-c.execute('''SELECT * FROM emapwds''')
-pwd = c.fetchall()[0][1]
 
 
 login = Tk()
 login.title('PasswordManager')
-login.geometry('400x400')
+login.geometry('800x600')
 login.configure( bg = 'black')
 
 
 def confirm():
 	# fetch pass from db, check pass
-	global pwd
-	if pwd == password.get():
-		conn.close()
-		login.destroy()
+	if checkpass(password.get()):
+		login.destroy
 		import PM_APP
 	else:
 		var1.set('Wrong password, try again')

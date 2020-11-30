@@ -1,19 +1,12 @@
 from tkinter import *
-import sqlite3
+from creatingdb import add_user, activeuser
 
-conn = sqlite3.connect('mainpwds.db')
-c = conn.cursor()
 
-# c.execute('''CREATE TABLE emapwds (
-# 		email text,
-# 		password text, 
-# 		PRIMARY KEY (email))
-# 		''')
 
 
 root = Tk()
-root.geometry('600x600')
-root.configure( bg = 'black')
+root.geometry('800x600')
+root.configure(bg = 'black')
 root.title('PasswordManager')
 
 frame1 = Frame( root, bg = 'black')
@@ -21,7 +14,7 @@ frame1.place( anchor = 'c', relx = .5, rely = .45)
 
 
 
-#  a seamless recursive type function to check password 
+# recursive function to check password 
 y = False
 def check_pass():
 	global y
@@ -62,16 +55,8 @@ def confirm_pass():
 	global y
 	if y == True:
 		# add password and gmail to db here
-		c.execute('''INSERT INTO emapwds (
-			email,password)  
-			VALUES(?,?)''', 
-			( email.get(), entry1.get()))
-
-		c.execute('''SELECT * FROM emapwds''')
-
-		print(c.fetchall())
-		conn.close()
-
+		add_user(entry1.get(), username2.get(), email.get())
+		activeuser(username2.get())
 		root.destroy()
 		import PM_PASSCHECK # new window
 
@@ -129,6 +114,12 @@ def change_frame():
 		cemail.grid_remove()
 		lbutton.grid_remove()
 		recur_email_label.grid_remove()
+		username1.grid_remove()
+		usernamelabel1.grid_remove()
+		userlabel.grid_remove()
+		username2.grid_remove()
+		userlabel1.grid_remove()
+		usernamelabel2.grid_remove()
 
 		qlabel.grid()
 		listbox1.grid()
@@ -152,6 +143,9 @@ def change_frame():
 		button1.grid()
 		button2.grid()
 		button3.grid()
+		usernamelabel2.grid()
+		userlabel1.grid()
+		username2.grid()
 		y = False
 		z = 1
 		check_pass()
@@ -165,8 +159,11 @@ def change_frame():
 		comlabel.grid()
 		email_label1.grid()
 		email1.grid()
+		usernamelabel1.grid()
+		username1.grid()
 		cemail.grid()
 		lbutton.grid()
+		userlabel.grid()
 		y = False
 		z = 1
 
@@ -220,19 +217,33 @@ email = Entry( frame1, highlightthickness = 1, highlightbackground = '#1ed760')
 email.grid( row = 4, column = 1, sticky = W+E, ipady = 3, pady = (0, 8))
 email.grid_remove()
 
+userlabel1 = Label( frame1, text = 'Enter your Username below', pady = 2, width = 32, anchor = 'w', bg = 'black', fg = 'white')
+userlabel1.grid( row = 5, column = 0, columnspan = 2)
+userlabel1.grid_remove()
+
+usernamelabel2 = Label( frame1, text = 'Username:', bg = 'black', fg = 'white')
+usernamelabel2.grid( row = 6, column = 0, sticky = W+E)
+usernamelabel2.grid_remove()
+
+username2 = Entry( frame1, highlightthickness = 1, highlightbackground = '#1ed760')
+username2.grid( row = 6, column = 1, sticky = W+E, ipady = 3, pady = (0, 5))
+username2.grid_remove()
+
 button2 = Button( frame1, textvariable = var3, activebackground = 'yellow', command = lambda : show_pass(),bg = '#1ed760', fg = 'white', width = 30)
-button2.grid( row = 5, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
+button2.grid( row = 7, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
 button2.grid_remove()
 
 button1 = Button( frame1, text = 'Confirm', activebackground = 'yellow', command = lambda : confirm_pass(),bg = '#1ed760', fg = 'white', width =30)
-button1.grid( row =  6, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
+button1.grid( row =  8, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
 button1.grid_remove()
 
-
-
 button3 = Button( frame1, text = '← Go back', command = lambda : change_frame(),bg = 'black', fg = '#1ed760', width = 30, relief = FLAT)
-button3.grid( row = 7, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
+button3.grid( row = 9, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
 button3.grid_remove()
+
+
+
+
 
 # generate pass menu
 comlabel = Label( frame1, text = 'Enter your email below', pady = 2, width = 32, anchor = 'w', bg = 'black', fg = 'white')
@@ -247,13 +258,24 @@ email1 = Entry( frame1, highlightthickness = 1, highlightbackground = '#1ed760')
 email1.grid( row = 1, column = 1, sticky = W+E, ipady = 3, pady = (0, 5))
 email1.grid_remove()
 
+userlabel = Label( frame1, text = 'Enter your Username below', pady = 2, width = 32, anchor = 'w', bg = 'black', fg = 'white')
+userlabel.grid( row = 2, column = 0, columnspan = 2)
+userlabel.grid_remove()
+
+usernamelabel1 = Label( frame1, text = 'Username:', bg = 'black', fg = 'white')
+usernamelabel1.grid( row = 3, column = 0, sticky = W+E)
+usernamelabel1.grid_remove()
+
+username1 = Entry( frame1, highlightthickness = 1, highlightbackground = '#1ed760')
+username1.grid( row = 3, column = 1, sticky = W+E, ipady = 3, pady = (0, 5))
+username1.grid_remove()
+
 cemail = Button( frame1, text = 'Confirm', command = lambda : confirm_pass(),bg = '#1ed760', fg = 'white', width = 30)
-cemail.grid( row = 2, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
+cemail.grid( row = 4, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
 cemail.grid_remove()
 
-
 lbutton = Button( frame1, text = '← Go back', command = lambda : change_frame(),bg = 'black', fg = '#1ed760', width = 30, relief = FLAT)
-lbutton.grid( row = 3, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
+lbutton.grid( row = 5, column = 0, columnspan = 2, ipady = 3, sticky = W+E)
 lbutton.grid_remove()
 
 
