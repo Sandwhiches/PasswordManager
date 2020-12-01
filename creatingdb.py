@@ -1,43 +1,5 @@
 import sqlite3
 from sqlite3 import Error
-# from cryptography.fernet import Fernet  # please make sure you have the module -'cryptography' installed
-# import bcrypt
-
-#make sure the strings entered in the two functions(hash and check_hash) are binary strings ie, strings which start with b'..' for example b'Hello'
-
-# def hashes(text):                         #hashing the given text
-#     # salt = bcrypt.gensalt()
-#     # hashed = bcrypt.hashpw(text,salt)
-#     # return hashed
-#     return text
-
-# def check_hash(NormalText,HashedText):  #checking whether the user inputed text matches the hashed value in the database
-#     if NormalText == HashedText:
-#         return True
-#     return False
-#     # if bcrypt.checkpw(NormalText , HashedText):
-#     #     return True
-#     # return False
-
-
-# key = Fernet.generate_key()
-# f = Fernet(key)
-
-
-# def encrypt(plaintext):
-#     return plaintext
-#     # return f.encrypt(plaintext)
-
-
-# def decrypt(encryptedtext):
-#     return f.decrypt(encryptedtext)
-
-
-
-
-
-
-
 
 
 
