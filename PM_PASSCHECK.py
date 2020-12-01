@@ -41,6 +41,4 @@ bnext.grid( row = 4, column = 1,rowspan = 4, sticky = W+E+N+S)
 
 
 
-
-
 login.mainloop()

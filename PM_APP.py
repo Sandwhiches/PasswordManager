@@ -32,8 +32,7 @@ mylist = Listbox(root, yscrollcommand = scrollbar.set, xscrollcommand = scrollba
 
 for i in loop[2:-1]:
     # mylist.insert(END, 'big brain')
-    # mylist.insert(END, i)
-    mylist.insert(END, ' ')
+    mylist.insert(END, i)
     # mylist.insert(END, '--------------------------------------------------------------------------------------------')
     mylist.insert(END, '_____________________________________________________________________________________________')
 

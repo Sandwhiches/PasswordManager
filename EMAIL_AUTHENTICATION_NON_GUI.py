@@ -1,8 +1,7 @@
 import smtplib
 import random
 
-def user_exists(user): #requires the support of sqlite --Johan help
-
+def user_exists(user): #requires the support of sqlite --Johan helps
     return True
     
 
