@@ -47,7 +47,7 @@ def show_users():
         # fetching all the users
         c.execute('select User_acc_name from Email_Password')
         result = c.fetchall()
-        result = [decrypt(i) for i in result]
+        result = [decrypt(i)[0] for i in result]
         conn.close()
         return result
 
