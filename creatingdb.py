@@ -24,7 +24,7 @@ def createdb():
 
 
 def add_user(Passwd, User_acc_name, Email):
-    Passwd = hashes(encrypt(Passwd))
+    Passwd = hash(encrypt(Passwd))
     try:
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
