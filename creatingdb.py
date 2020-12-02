@@ -30,7 +30,7 @@ def add_user(Passwd, User_acc_name, Email):
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # Adding another user to PasswordManager
-        c.execute(f"insert into Email_Password values('{hash(encrpyt(Passwd))}', '{encrypt(User_acc_name)}', '{encrpyt(Email)}')")
+        c.execute(f"insert into Email_Password values('{hash(encrypt(Passwd))}', '{encrypt(User_acc_name)}', '{encrpyt(Email)}')")
         conn.commit()
 
     except Error as e:
