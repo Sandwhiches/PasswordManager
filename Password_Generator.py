@@ -6,7 +6,7 @@ def pass_generator():
     special = string.punctuation
     passwd = ''
     
-    for i in range(12):
+    for i in range(24):
         random_letter = random.choice(letters)
         random_digit = random.choice(digits)
         random_special = random.choice(special)

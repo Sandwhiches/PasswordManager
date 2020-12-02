@@ -1,6 +1,6 @@
 import sqlite3
 from sqlite3 import Error
-
+from Encryption_Functions import *
 
 
 
@@ -30,7 +30,7 @@ def add_user(Passwd, User_acc_name, Email):
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # Adding another user to PasswordManager
-        c.execute(f"insert into Email_Password values('{Passwd}', '{User_acc_name}', '{Email}')")
+        c.execute(f"insert into Email_Password values('{hash(encrpyt(Passwd))}', '{encrypt(User_acc_name)}', '{encrpyt(Email)}')")
         conn.commit()
 
     except Error as e:
@@ -38,20 +38,6 @@ def add_user(Passwd, User_acc_name, Email):
 
     conn.close()
 
-
-def delete_user(User_acc_name):
-    try:
-        # connecting to our database
-        conn = sqlite3.connect('mainpwds.db')
-        c = conn.cursor()
-        # deleting the user
-        c.execute(f"delete from Email_Password where User_acc_name = '{User_acc_name}'")
-        conn.commit()
-
-    except Error as e:
-        print('Error:', e)
-
-    conn.close()
 
 def show_users():
     try:
@@ -59,8 +45,9 @@ def show_users():
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # fetching all the users
-        c.execute('select * from Email_Password')
+        c.execute('select User_acc_name from Email_Password')
         result = c.fetchall()
+        result = [(decrypt(i),) for i in result]
         conn.close()
         return result
 
@@ -79,7 +66,6 @@ def checkpass(passwd):
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # fetching all the users
-        print(check_active(), show_users())
         c.execute(f"select Passwd from Email_Password where User_acc_name = '{check_active()}'")
         result = c.fetchall()[0][0]
         conn.close()
@@ -103,7 +89,7 @@ def activeuser(user):
                 User_name text
                 )''')
         conn.commit()
-        c.execute(f"insert into Active_user values('{hashes(encrypt(user))}')")
+        c.execute(f"insert into Active_user values('{hash(encrypt(user))}')")
         conn.commit()
 
     except Error as e:
@@ -136,7 +122,7 @@ def create_user_pass_table(User_acc_name):
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # Table which stores all the passwords (separate table for each user)
-        c.execute(f'''create table if not exists {hashes(encrpyt(User_acc_name))}(
+        c.execute(f'''create table if not exists {check_active()}(
             Registered_email text,
             Site_app text,
             User_name text,
@@ -157,7 +143,7 @@ def insert_password(Passwd, User_acc_name, Registered_email = None, Site_app = N
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # inserting passwords into table
-        query = f"insert into {haches(encrypt(User_acc_name))} values('{encrypt(Registered_email)}', '{encrypt(Site_app)}', '{encrypt(User_name)}', '{encrypt(URL)}', '{encrypt(Passwd)}')"
+        query = f"insert into {check_active()} values('{encrypt(Registered_email)}', '{encrypt(Site_app)}', '{encrypt(User_name)}', '{encrypt(URL)}', '{encrypt(Passwd)}')"
         c.execute(query)
         conn.commit()
 
@@ -175,6 +161,7 @@ def show_passwds():
         # fetching passwords
         c.execute(f'select User_name, Passwd, Site_app, Registered_email, URL from {check_active()}')
         result = c.fetchall()
+        result = [(decrpyt(i[0]), decrypt(i[1]), decrypt(i[2]), decrypt(i[3]), decrypt(i[4])) for i in result]
         conn.close()
         return result
 
