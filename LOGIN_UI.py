@@ -45,7 +45,7 @@ count = len(show_users())
 if count == None or count == 0:
     # load the image file
     icon = Canvas(frame2, width = 170, height = 170)
-    icon.create_image(0, 0, image=gif1, anchor=NW)
+    icon.create_image(0, 0, image= createuser , anchor= NW )
     icon.grid(row = 0, column = 0)
 
     sign_in = Button(frame2, text = 'Create account' , font = ('Helvetica', 10), command = changeframe, width = 20,bg = '#1ed760', fg = 'white')
