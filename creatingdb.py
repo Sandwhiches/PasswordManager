@@ -47,7 +47,7 @@ def show_users():
         # fetching all the users
         c.execute('select User_acc_name from Email_Password')
         result = c.fetchall()
-        result = [decrypt(i)[0] for i in result]
+        result = [decrypt(i[0]) for i in result]
         conn.close()
         return result
 
@@ -90,7 +90,7 @@ def activeuser(user):
                 User_name text
                 )''')
         conn.commit()
-        c.execute(f"insert into Active_user values('{hash(encrypt(user))}')")
+        c.execute(f"insert into Active_user values('{user}')")
         conn.commit()
 
     except Error as e:
