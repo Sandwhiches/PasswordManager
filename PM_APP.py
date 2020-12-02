@@ -1,13 +1,13 @@
 import mysql.connector as sqlcon
-from creatingdb import check_active
+from creatingdb import check_active, insert_password, show_passwds
 from Password_Generator import pass_generator
 from tkinter import *
 from tabulate import tabulate
 import time
 
-conn = sqlcon.connect(host = 'localhost', user = 'root', passwd = 'erasapity98', database = 'HP_tourism')
-c = conn.cursor()
-c.execute('select Site_name, Visit_from, Visit_to, District, Category from HP_Toursite HP, Site_Type ST where HP.Type_id = ST.Type_id')
+# conn = sqlcon.connect(host = 'localhost', user = 'root', passwd = 'erasapity98', database = 'HP_tourism')
+# c = conn.cursor()
+# c.execute('select Site_name, Visit_from, Visit_to, District, Category from HP_Toursite HP, Site_Type ST where HP.Type_id = ST.Type_id')
 loop = tabulate(c.fetchall(), headers = ['Username', 'Password', 'Website', 'Email', 'URL',])
 loop = loop.split('\n')
 
@@ -44,6 +44,10 @@ def find(event):
         if user.startswith(username.get()):
             mylist.selection_set(i, i+1)
             mylist.see(i)
+
+def insertrecord():
+    insert_password(password.get(), email.get(), website.get(), username.get(), URL.get())
+
 
 def reload():
     pass

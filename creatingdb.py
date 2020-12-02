@@ -30,7 +30,7 @@ def add_user(Passwd, User_acc_name, Email):
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # Adding another user to PasswordManager
-        c.execute(f"insert into Email_Password values('{hash(encrypt(Passwd))}', '{encrypt(User_acc_name)}', '{encrpyt(Email)}')")
+        c.execute(f"insert into Email_Password values('{hash(encrypt(Passwd))}', '{encrypt(User_acc_name)}', '{encrypt(Email)}')")
         conn.commit()
 
     except Error as e:
@@ -137,7 +137,7 @@ def create_user_pass_table(User_acc_name):
     conn.close()
 
 
-def insert_password(Passwd, User_acc_name, Registered_email = None, Site_app = None, User_name = None, URL = None):
+def insert_password(Passwd, Registered_email = None, Site_app = None, User_name = None, URL = None):
     try:
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
