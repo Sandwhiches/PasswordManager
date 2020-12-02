@@ -50,7 +50,7 @@ def confirm_pass():
 		# add password and gmail to db here
 		add_user(entry1.get(), username2.get(), email.get())
 		activeuser(username2.get())
-		cmds = ['python', 'PASSCHECK.py']
+		cmds = ['python', 'PM_PASSCHECK.py']
 		p = subprocess.Popen(cmds, start_new_session = True)
 		exit()
 
