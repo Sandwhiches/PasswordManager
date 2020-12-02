@@ -47,7 +47,7 @@ def show_users():
         # fetching all the users
         c.execute('select User_acc_name from Email_Password')
         result = c.fetchall()
-        result = [(decrypt(i),) for i in result]
+        result = [decrypt(i) for i in result]
         conn.close()
         return result
 
@@ -66,8 +66,9 @@ def checkpass(passwd):
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # fetching all the users
-        c.execute(f"select Passwd from Email_Password where User_acc_name = '{check_active()}'")
-        result = c.fetchall()[0][0]
+        c.execute(f"select * from Email_Password where User_acc_name = '{check_active()}'")
+        result = c.fetchall()
+        print(result)
         conn.close()
         return check_hash(encrypt(passwd), result)
 

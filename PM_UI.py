@@ -50,8 +50,9 @@ def confirm_pass():
 		# add password and gmail to db here
 		add_user(entry1.get(), username2.get(), email.get())
 		activeuser(username2.get())
-		root.destroy()
-		import PM_PASSCHECK # new window
+		cmds = ['python', 'PASSCHECK.py']
+		p = subprocess.Popen(cmds, start_new_session = True)
+		exit()
 
 	else:
 		pass
