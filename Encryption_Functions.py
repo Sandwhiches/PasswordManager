@@ -1,4 +1,4 @@
-import bcrypt                                           #make sure to have bcrypt module installed
+import hashlib                                          #preinstalled library
 from cryptography.fernet import Fernet                  #Make sure to have cryptography module installed
 
 def hash(text):
