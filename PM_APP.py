@@ -35,9 +35,11 @@ def find(event):
         mylist.selection_clear(0, END)
         return
     mylist.selection_clear(0, END)
+    # print(mylist.size())
     for i in range(mylist.size()):
         user = mylist.get(i).split(' ')[0]
         if user.startswith(username.get()):
+            print('sdfs')
             mylist.selection_set(i, i+1)
             mylist.see(i)
 

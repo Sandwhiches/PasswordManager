@@ -16,17 +16,18 @@ def check_hash(NormalText,HashedText):                      #checking whether th
         return True
     return False
 
-key = Fernet.generate_key()                             
-f = Fernet(key)
+def createkey():
+    key = Fernet.generate_key()                             
+    return Fernet(key)
 
-def encrypt(plaintext):
+def encrypt(plaintext, key):
     byte_text = bytes(plaintext,"ascii")                            #converting string to bytes
-    encryptedtext =  f.encrypt(byte_text)                           #encrypting the text
+    encryptedtext =  key.encrypt(byte_text)                           #encrypting the text
     encrypted_in_stringform = encryptedtext.decode('utf-8')         #converting bytes to regular string
     return encrypted_in_stringform
 
-def decrypt(encryptedtext):
+def decrypt(encryptedtext, key):
     encrypted_byteform = bytes(encryptedtext,"ascii")              #converting string to bytes
-    plaintext_byteform = f.decrypt(encrypted_byteform)             #decrypting the text
+    plaintext_byteform = key.decrypt(encrypted_byteform)             #decrypting the text
     plaintext_in_stringform = plaintext_byteform.decode('utf-8')   #converting bytes to regular string
     return plaintext_in_stringform
