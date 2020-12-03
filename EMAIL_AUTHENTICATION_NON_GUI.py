@@ -1,29 +1,28 @@
 import smtplib
 import random
 
-def user_exists(user): #requires the support of sqlite --Johan helps
+def user_exists(user):                      #requires the support of sqlite --Johan helps
     return True
-    
+
+def passcode_generation()                   #generation of the login code using random module
+    passcode = ''
+    for i in range(6):
+        passcode += str(random.randint(0,9)) 
+    return passcode  
 
 gmail_bot = 'JamesTheBot101@gmail.com'      #needs to be kept in a seperate file (maybe binary file) and we must import it 
 gmail_password = 'weirdo101'               
 user = input("Enter email id:")
 
 if user_exists:
-    print('The Passcode has been sent the email given')
-
-#generation pf the login code using random module
-    passcode = ''
-    for i in range(6):
-        passcode += str(random.randint(0,9))
-
     subject = 'Login Code'
+
     body = '''Hey There! Your login code for Password Manager(PM) is {0}
-    If this isn't you make sure that someone else isn't using your account
+    If this isn't you make sure that someone else isn't using your account!
 
     Regards,
     JamesTheBot
-    (The PM BOT)'''.format(passcode)
+    (The PM BOT)'''.format(passcode_generation())
 
 
     email_text = """\
@@ -52,11 +51,3 @@ if user_exists:
         print('Something went wrong...')
 else:
     print("No user found with that email!")
-    print("Would you like to: (A) Try again (B)Create an account")
-    which = input('Enter:')
-    if which == 'A':
-        pass
-    elif which == 'B':
-        pass
-    else:
-        print('Enter a valid option!')

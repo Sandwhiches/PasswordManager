@@ -1,9 +1,11 @@
 import string
 import random
 def pass_generator():
-    letters = string.ascii_letters
-    digits = string.digits
-    special = string.punctuation
+    letters = list(string.ascii_letters)
+    digits = list(string.digits)
+    special = list(string.punctuation)
+    del special[6] ; del special[1]
+    random.seed()
     passwd = ''
     
     for i in range(24):
@@ -14,3 +16,4 @@ def pass_generator():
         passwd = passwd + random.choice(l)
         
     return passwd
+

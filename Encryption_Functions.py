@@ -1,20 +1,17 @@
-import bcrypt                                           #make sure to have bcrypt module installed
+import hashlib                                          #preinstalled library for python 3.6+
 from cryptography.fernet import Fernet                  #Make sure to have cryptography module installed
 
 def hash(text):
-    byte_text = bytes(text,"ascii")                         #converting string to bytes as the bycrypt fuction only accepts bytes as the argument
-    salt = bcrypt.gensalt()                                 #hashing the given text
-    hashed = bcrypt.hashpw(byte_text,salt)
-    hashed_in_stringform = hashed.decode('utf-8')           #converting bytes to utf-8 (ie, readable string)
-    return hashed_in_stringform 
-
+    salt = bytes('jojos','ascii')
+    byte_text = bytes(text,"ascii")
+    hashed = hashlib.pbkdf2_hmac('sha256', byte_text, salt, 420069)
+    return hashed.hex()
 
 def check_hash(NormalText,HashedText):                      #checking whether the user inputed text matches the hashed value in the database
-    Normal_ByteForm = bytes(NormalText,'ascii')             #converting both values into binary strings(bytes)
-    Hashed_ByteForm = bytes(HashedText,"ascii")
-    if bcrypt.checkpw(Normal_ByteForm , Hashed_ByteForm):
+    if hash(NormalText) == HashedText:
         return True
-    return False
+    else:
+        return False
 
 def createkey():
     key = Fernet.generate_key()                             
@@ -31,3 +28,6 @@ def decrypt(encryptedtext, key):
     plaintext_byteform = key.decrypt(encrypted_byteform)             #decrypting the text
     plaintext_in_stringform = plaintext_byteform.decode('utf-8')   #converting bytes to regular string
     return plaintext_in_stringform
+
+print(hash("Password"))
+print(check_hash("Password",hash("password")))
