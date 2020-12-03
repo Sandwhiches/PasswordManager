@@ -35,7 +35,7 @@ root.geometry("+{}+{}".format(x_Left, y_Top))
 
 
 def genrate():
-    password.delete(1, END)
+    password.delete(0, END)
     password.insert(END, pass_generator())
 
 slpass = None
