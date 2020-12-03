@@ -60,8 +60,11 @@ else:
         log_in = Button(frame2, text = f'Welcome back {j}', command = lambda : login(j), font = ('Helvetica', 10), width = 20)
         log_in.grid(row = 1, column = i, ipady = 6)
 
+    icon = Canvas(frame2, width = 170, height = 170)
+    icon.create_image(0, 0, image= createuser , anchor= NW )
+    icon.grid(row = 0, column = len(show_users()))
     sign_in = Button(frame2, text = 'Create account' , font = ('Helvetica', 10), command = signup, width = 20)
-    sign_in.grid(row = 0, column = i, ipady = 6)
+    sign_in.grid(row = 1, column = len(show_users()), ipady = 6)
 
 
 
