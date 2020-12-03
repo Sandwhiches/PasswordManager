@@ -2,7 +2,6 @@ import sqlite3
 from sqlite3 import Error
 
 
-
 def createdb():
     try:
         # connecting to our database
@@ -137,14 +136,28 @@ def create_user_pass_table():
     conn.close()
 
 
-def insert_password(Passwd, Registered_email = ' ', Site_app = ' ', User_name = ' ', URL = ' '):
+def insert_password(Passwd, Registered_email = 'NULL', Site_app = 'NULL', User_name = 'NULL', URL = 'NULL'):
     try:
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # inserting passwords into table
-        print(User_name, Passwd, Site_app, Registered_email, URL)
         query = f"insert into {check_active()} values('{User_name}', '{Passwd}', '{Registered_email}', '{Site_app}', '{URL}')"
+        c.execute(query)
+        conn.commit()
+
+    except Error as e:
+        print('Error:', e)
+
+    conn.close()
+
+def remove_password(Passwd):
+    try:
+        # connecting to our database
+        conn = sqlite3.connect('mainpwds.db')
+        c = conn.cursor()
+        # delete passwords
+        query = f"delete from {check_active()} where Passwd = '{Passwd}'"
         c.execute(query)
         conn.commit()
 
