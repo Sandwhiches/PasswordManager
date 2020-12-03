@@ -51,8 +51,9 @@ def reload():
     mylist.delete(0, END)
     loop = tabulate(show_passwds(), headers = ['Username', 'Password', 'Website', 'Email', 'URL',])
     loop = loop.split('\n')
+    print(loop)
     heading.set(loop[0])
-    for row in loop[2:-1]:
+    for row in loop[2:]:
         mylist.insert(END, row)
         mylist.insert(END, '_______________________________________________________________________')
     mylist.see(END)
