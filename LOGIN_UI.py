@@ -1,5 +1,5 @@
 from tkinter import *
-from creatingdb import show_users, createdb
+from creatingdb import show_users, createdb, activeuser
 
 
 createdb()
@@ -18,7 +18,7 @@ def signup():
 # go to login window
 def login(user ):
     root.destroy()
-    activeuser(show_users()[0][1])
+    activeuser(user)
     import PM_PASSCHECK
 
 

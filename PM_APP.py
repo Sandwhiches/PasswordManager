@@ -10,7 +10,7 @@ from tabulate import tabulate
 
 root = Tk()
 root.geometry('800x600')
-root.title(f'PasswordManager-User-{check_active()}')
+root.title(f'PasswordManager\\User\\{check_active()}')
 root.configure(bg = 'black')
 
 

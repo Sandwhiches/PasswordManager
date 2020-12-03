@@ -1,10 +1,10 @@
 from tkinter import *
-from creatingdb import checkpass
+from creatingdb import checkpass, check_active
 
 
 
 login = Tk()
-login.title('PasswordManager')
+login.title(f'PasswordManager\\User\\{check_active()}')
 login.geometry('800x600')
 login.configure( bg = 'black')
 
