@@ -118,7 +118,10 @@ def changecolor():
     instruct2.configure(bg = lbback, fg = hdtext)
     userlabel1.configure(bg = lbback, fg = hdtext)
 
-
+def menu():
+	cmds = ['python', 'LOGIN_UI.py']
+	p = subprocess.Popen(cmds, start_new_session=True)
+	exit()
 
 
     
@@ -200,7 +203,7 @@ instruct1.grid(row = 12, column = 0, columnspan =2)
 instruct2 = Label(labelframe, textvariable = var1, width = 32, anchor = W, bg = lbback, fg = hdtext)
 instruct2.grid(row = 13, column = 0, columnspan =2)
 
-confirmdel = Button(labelframe, text = 'Confirm', width = 32, bg = bback, fg = btext, command = removerecord)
+confirmdel = Button(labelframe, text = 'Remove', width = 32, bg = bback, fg = btext, command = removerecord)
 confirmdel.grid(row = 14, column = 0, columnspan = 3, ipady = 3)
 
 
@@ -229,7 +232,7 @@ confirm1.grid(row = 19, column = 0, columnspan = 3, ipady = 3)
 confirm2 = Button(labelframe, text = 'Change Color Theme', width = 32, bg = bback, fg = btext, command = changecolor)
 confirm2.grid(row = 20, column = 0, columnspan = 3, ipady = 3)
 
-confirm3 = Button(labelframe, text = 'Change Font', width = 32, bg = bback, fg = btext)
+confirm3 = Button(labelframe, text = 'Log Out', width = 32, bg = bback, fg = btext, command = menu)
 confirm3.grid(row = 21, column = 0, columnspan = 3, ipady = 3)
 
 
