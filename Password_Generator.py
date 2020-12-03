@@ -5,7 +5,7 @@ def pass_generator():
     digits = list(string.digits)
     special = list(string.punctuation)
     del special[6] ; del special[1]
-    # random.seed()
+    random.seed()
     passwd = ''
     
     for i in range(24):
@@ -17,4 +17,3 @@ def pass_generator():
         
     return passwd
 
-print(pass_generator())
