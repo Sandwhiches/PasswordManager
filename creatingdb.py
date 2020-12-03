@@ -136,8 +136,18 @@ def create_user_pass_table():
     conn.close()
 
 
-def insert_password(Passwd, Registered_email = 'NULL', Site_app = 'NULL', User_name = 'NULL', URL = 'NULL'):
+def insert_password(Passwd, Registered_email, Site_app, User_name, URL):
     try:
+        # changing data:
+        if Registered_email == '':
+            Registered_email = '...'
+        if Site_app == '':
+            Site_app = '...'
+        if User_name == '':
+            User_name = '...'
+        if URL == '':
+            URL = '...'
+
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()

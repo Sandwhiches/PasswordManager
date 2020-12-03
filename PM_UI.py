@@ -6,6 +6,15 @@ root = Tk()
 root.geometry('800x600')
 root.configure(bg = 'black')
 root.title('PasswordManager')
+#calculate coordination of screen and window form
+x_Left = int(root.winfo_screenwidth()/2 - 400)
+y_Top = int(root.winfo_screenheight()/2 - 300)
+# Write following format for center screen
+root.geometry("+{}+{}".format(x_Left, y_Top))
+
+
+
+
 
 frame1 = Frame( root, bg = 'black')
 frame1.place( anchor = 'c', relx = .5, rely = .45)

@@ -10,6 +10,9 @@ hdtext = 'white'
 btext, bback = 'white', '#1ed760'
 lbtext, lbback = 'light green', 'black'
 
+
+
+
 # colors = ['red', 'green', 'yellow', 'blue', 'cyan', 'black', 'grey', 'pink', 'purple', 'light green', 'white', 'violet', 'indigo', 'orange']
 colors = ['#332d2d' ,'#b266b2' ,'#00375d' ,'#0087db' ,'#20b2aa' ,'#008080' ,'#1fa782' ,'#ffb6b6' ,'#142f3a' ,'#000000' ,'#ffffff' ,'#d7e1a0' ,'#46a8e4' ,'#0087db' ,'#34478b' ,'#d9b469' ,'#73edff' ,'#28adff' ,'#74caff' ,'#85ffdd' ,'#b8ffeb' ,'#bff7ff' ,'#ffc0cb' ,'#a070a0' ,'#8c198c' ,'#fff8e7' ,'#15fb00' ,'#d9b469' ,'#ecebdf' ,'#8b4516' ,'#fdf56d' ,'#f8a193' ,'#8b8991' ,'#849b96' ,'#ecebdf' ,'#d9b469' ,'#2554c7' ,'#43301d' ,'#403737' ,'#00375d' ,'#6e2c35' ,'#d8bfcc']
 
@@ -23,6 +26,11 @@ root = Tk()
 root.geometry('1000x600')
 root.title(f'PasswordManager\\User\\{check_active()}')
 root.configure(bg = 'black')
+#calculate coordination of screen and window form
+x_Left = int(root.winfo_screenwidth()/2 - 500)
+y_Top = int(root.winfo_screenheight()/2 - 300)
+# Write following format for center screen
+root.geometry("+{}+{}".format(x_Left, y_Top))
 
 
 
@@ -42,7 +50,8 @@ def selectt(event):
     var1.set(f'Current selection :  {slpass}')
 
 def removerecord():
-    global slpass
+    global slpass, var1
+    var1.set('Current selection :')
     remove_password(slpass)
     reload()
 
