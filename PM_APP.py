@@ -44,6 +44,7 @@ def find(event):
 def insertrecord():
     insert_password(password.get(), email.get(), website.get(), username.get(), url.get())
     mylist.see(END)
+    reload()
 
 
 def reload():

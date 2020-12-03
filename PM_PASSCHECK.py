@@ -1,6 +1,6 @@
 from tkinter import *
 from creatingdb import checkpass, check_active
-
+import subprocess
 
 
 login = Tk()
@@ -8,6 +8,11 @@ login.title(f'PasswordManager\\User\\{check_active()}')
 login.geometry('800x600')
 login.configure( bg = 'black')
 
+
+def goback():
+	cmds = ['python', 'LOGIN_UI.py']
+	p = subprocess.Popen(cmds, start_new_session=True)
+	exit()
 
 def confirm():
 	# fetch pass from db, check pass
@@ -43,7 +48,8 @@ password.grid( row = 1, column = 0, columnspan = 3,pady = 5, ipady = 3)
 hidepass = Checkbutton(frame1, command = show_pass, bg = 'black', fg = 'black', activebackground = 'black', activeforeground = 'light green')
 hidepass.grid(row = 1, column = 4)
 
-bforget = Button( frame1, text = 'Forgot password?', relief = FLAT, anchor = 'w', bg = 'black', fg = '#1ed760')
+bforget = Button( frame1, text = 'Forgot password?', relief = FLAT, anchor = 'w', bg = 'black', fg = '#1ed760', command = goback)
+
 bforget.grid( row = 4, column = 0,rowspan = 4, ipady = 6, sticky = W+E+N+S)
 
 bnext = Button( frame1, text = 'Next', bg = '#1ed760', fg = 'black', command = lambda : confirm())
