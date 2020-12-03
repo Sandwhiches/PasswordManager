@@ -61,7 +61,7 @@ def find(event):
         return
     mylist.selection_clear(0, END)
     for i in range(mylist.size()):
-        user = mylist.get(i).split(' ')[0]
+        user = mylist.get(i)
         if user.startswith(username1.get()):
             mylist.selection_set(i, i+1)
             mylist.see(i)
