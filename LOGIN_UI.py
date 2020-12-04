@@ -1,7 +1,6 @@
 from tkinter import *
 from creatingdb import show_users, createdb, activeuser
 import subprocess
-
 createdb()
 
 root = Tk()

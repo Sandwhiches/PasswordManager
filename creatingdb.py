@@ -53,7 +53,22 @@ def show_users():
 
     conn.close()
 
+def delete_user():
+    try:
+        # connecting to our database
+        conn = sqlite3.connect('mainpwds.db')
+        c = conn.cursor()
+        # deleting active user
+        c.execute(f"delete from Email_Password where User_acc_name = '{check_active()}'")
+        conn.commit()
+        c.execute(f"drop table {check_active()}")
+        conn.commit()
+        conn.close()
 
+    except Error as e:
+        print('Error:', e)
+
+    conn.close()
 
 
 # check if the given password in correct
@@ -92,7 +107,7 @@ def activeuser(user):
         conn.commit()
 
     except Error as e:
-        print('Error1:', e)
+        print('Error:', e)
 
     conn.close()
 

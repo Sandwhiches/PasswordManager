@@ -1,12 +1,9 @@
 import smtplib
 import random
 
-def user_exists(user):                      #requires the support of sqlite --Johan helps
-    return True
-
 def passcode_generation()                   #generation of the login code using random module
     passcode = ''
-    for i in range(6):
+    for i in range(10):
         passcode += str(random.randint(0,9)) 
     return passcode  
 
