@@ -1,17 +1,19 @@
 import smtplib
 import random
 
-def passcode_generation()                   #generation of the login code using random module
+#generation of the login code using random module
+def passcode_generation():
     passcode = ''
     for i in range(10):
         passcode += str(random.randint(0,9)) 
     return passcode  
 
-gmail_bot = 'JamesTheBot101@gmail.com'      #needs to be kept in a seperate file (maybe binary file) and we must import it 
-gmail_password = 'weirdo101'               
-user = input("Enter email id:")
+ #needs to be kept in a seperate file (maybe binary file) and we must import it
+# gmail_bot = 'JamesTheBot101@gmail.com'
+# gmail_password = 'weirdo101'
+# user = input("Enter email id:")
 
-def email_authenticate(logincode)
+def email_authenticate(logincode):
     if user_exists:
         subject = 'Login Code'
 

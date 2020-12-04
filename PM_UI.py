@@ -61,7 +61,7 @@ def confirm_pass():
 		activeuser(username2.get())
 		create_user_pass_table()
 		cmds = ['python', 'PM_PASSCHECK.py']
-		subprocess.Popen(cmds, start_new_session = True)
+		p = subprocess.Popen(cmds, start_new_session = True)
 		exit()
 
 	else:
