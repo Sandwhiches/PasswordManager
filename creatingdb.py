@@ -117,7 +117,7 @@ def check_active():
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
-        # fetching all the users
+        # fetching the user
         c.execute('select * from Active_user')
         result = c.fetchall()[0][0]
         return result
@@ -127,7 +127,22 @@ def check_active():
 
     conn.close()
 
+def get_email():
+    try:
+        # connecting to our database
+        conn = sqlite3.connect('mainpwds.db')
+        c = conn.cursor()
+        # fetching the active email
+        c.execute(f"select Email from Email_Password where User_acc_name = '{check_active()}'")
+        result = c.fetchall()[0][0]
+        return result
 
+    except Error as e:
+        print('Error:', e)
+
+    conn.close()
+
+def get_email():
 
 
 def create_user_pass_table():
