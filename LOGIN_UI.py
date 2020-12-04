@@ -69,7 +69,7 @@ else:
         icon.grid(row = 0, column = len(show_users()))
         sign_in = Button(frame2, text = 'Create account' , font = ('Helvetica', 10), command = signup, width = 20, fg = 'white', bg = '#1ed760')
         sign_in.grid(row = 1, column = len(show_users()), ipady = 6)
-    else:
+    if len(show_users()) >= 4:
         root.geometry('900x600')
         #calculate coordination of screen and window form
         x_Left = int(root.winfo_screenwidth()/2 - 450)
