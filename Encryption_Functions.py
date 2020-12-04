@@ -29,5 +29,3 @@ def decrypt(encryptedtext, key):
     plaintext_in_stringform = plaintext_byteform.decode('utf-8')   #converting bytes to regular string
     return plaintext_in_stringform
 
-print(hash("Password"))
-print(check_hash("Password",hash("password")))
