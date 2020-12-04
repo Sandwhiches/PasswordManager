@@ -14,7 +14,7 @@ lbtext, lbback = 'light green', 'black'
 
 
 # colors = ['red', 'green', 'yellow', 'blue', 'cyan', 'black', 'grey', 'pink', 'purple', 'light green', 'white', 'violet', 'indigo', 'orange']
-colors = ['#332d2d' ,'#b266b2' ,'#00375d' ,'#0087db' ,'#20b2aa' ,'#008080' ,'#1fa782' ,'#ffb6b6' ,'#142f3a' ,'#000000' ,'#ffffff' ,'#d7e1a0' ,'#46a8e4' ,'#0087db' ,'#34478b' ,'#d9b469' ,'#73edff' ,'#28adff' ,'#74caff' ,'#85ffdd' ,'#b8ffeb' ,'#bff7ff' ,'#ffc0cb' ,'#a070a0' ,'#8c198c' ,'#fff8e7' ,'#15fb00' ,'#d9b469' ,'#ecebdf' ,'#8b4516' ,'#fdf56d' ,'#f8a193' ,'#8b8991' ,'#849b96' ,'#ecebdf' ,'#d9b469' ,'#2554c7' ,'#43301d' ,'#403737' ,'#00375d' ,'#6e2c35' ,'#d8bfcc']
+colors = ['red', '#1ed760','#332d2d' ,'#b266b2' ,'#00375d' ,'#0087db' ,'#20b2aa' ,'#008080' ,'#1fa782' ,'#ffb6b6' ,'#142f3a' ,'#000000' ,'#ffffff' ,'#d7e1a0' ,'#46a8e4' ,'#0087db' ,'#34478b' ,'#d9b469' ,'#73edff' ,'#28adff' ,'#74caff' ,'#85ffdd' ,'#b8ffeb' ,'#bff7ff' ,'#ffc0cb' ,'#a070a0' ,'#8c198c' ,'#fff8e7' ,'#15fb00' ,'#d9b469' ,'#ecebdf' ,'#8b4516' ,'#fdf56d' ,'#f8a193' ,'#8b8991' ,'#849b96' ,'#ecebdf' ,'#d9b469' ,'#2554c7' ,'#43301d' ,'#403737' ,'#00375d' ,'#6e2c35' ,'#d8bfcc']
 
 headlabelsc = lambda : choice(colors)
 buttonc = (lambda : choice(colors), lambda : choice(colors))
@@ -93,6 +93,7 @@ def changecolor():
     hdtext = headlabelsc()
     lbtext, lbback = lbc[0](), lbc[1]()
     btext, bback = buttonc[0](), buttonc[1]()
+    print([hdtext, (lbtext, lbback), (btext, bback)])
 
     mylist.configure(fg = hdtext, bg = lbtext, selectbackground = choice(colors))
 
