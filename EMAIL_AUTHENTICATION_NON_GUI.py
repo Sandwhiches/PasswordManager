@@ -33,22 +33,20 @@ def email_authenticate(logincode,usermail):
 
     {3}
     """.format(gmail_bot, ", ".join(usermail), subject, body)
-    try:
-        server = smtplib.SMTP_SSL('smtp.gmail.com', 465)
-        server.ehlo()
-        server.login(gmail_bot, gmail_password)
-        server.sendmail(gmail_bot, usermail, email_text)
-        server.close()
+    
+    server = smtplib.SMTP_SSL('smtp.gmail.com', 465)
+    server.ehlo()
+    server.login(gmail_bot, gmail_password)
+    server.sendmail(gmail_bot, usermail, email_text)
+    server.close()
 
-        print('Email sent!')
-        code = int(input("Enter the code as shown in the email:"))
-        if code == logincode:
-            return True
+    print('Email sent!')
+    code = int(input("Enter the code as shown in the email:"))
+    if code == logincode:
+        return True
 
-        else:
-            return False
-
-    except:
-        print('Something went wrong...')
+    else:
         return False
+
+
 
