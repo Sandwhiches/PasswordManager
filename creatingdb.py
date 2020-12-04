@@ -142,8 +142,6 @@ def get_email():
 
     conn.close()
 
-def get_email():
-
 
 def create_user_pass_table():
     try:
