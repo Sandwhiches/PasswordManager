@@ -11,6 +11,8 @@ x_Left = int(root.winfo_screenwidth()/2 - 400)
 y_Top = int(root.winfo_screenheight()/2 - 300)
 # Write following format for center screen
 root.geometry("+{}+{}".format(x_Left, y_Top))
+root.lift()
+root.attributes("-topmost", True)
 
 
 # go to sign-in window

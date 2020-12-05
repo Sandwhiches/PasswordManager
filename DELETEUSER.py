@@ -1,7 +1,6 @@
 from tkinter import *
 from creatingdb import checkpass, check_active, delete_user, get_email
 import subprocess
-from EMAIL_AUTHENTICATION_NON_GUI import passcode_generation, email_authenticate
 
 login = Tk()
 login.title(f'PasswordManager\\DeleteUser\\{check_active()}')
@@ -12,17 +11,19 @@ x_Left = int(login.winfo_screenwidth()/2 - 400)
 y_Top = int(login.winfo_screenheight()/2 - 300)
 # Write following format for center screen
 login.geometry("+{}+{}".format(x_Left, y_Top))
-
+login.lift()
+login.attributes("-topmost", True)
+# def checkemail():
+#     cmds = ['s']
 
 def goback():
     cmds = ['python', 'PM_PASSCHECK.py']
     subprocess.Popen(cmds, start_new_session=True)
     exit()
 
-code = passcode_generation()
 def confirm():
     # fetch pass from db, check pass
-    if checkpass(password.get()) or password.get() == code:
+    if checkpass(password.get()):
         delete_user()
         cmds = ['python', 'LOGIN_UI.py']
         subprocess.Popen(cmds, start_new_session = True)
@@ -59,11 +60,11 @@ password.grid(row = 1, column = 0, columnspan = 3,pady = (0, 10), ipady = 3)
 hidepass = Checkbutton(frame1, command = show_pass, bg = 'black', fg = 'black', activebackground = 'black', activeforeground = 'light green')
 hidepass.grid(row = 1, column = 4)
 
-bforget = Button(frame1, text = 'Forgot password?', relief = FLAT, anchor = W, bg = 'black', fg = 'red', command = lambda : email_authenticate(code, get_email()))
+bforget = Button(frame1, text = 'Forgot password?', relief = FLAT, anchor = W, bg = 'black', fg = 'red')
 bforget.grid(row = 4, column = 0,rowspan = 4, ipady = 6, sticky = E+N+S, ipadx = 30)
 
-bnext = Button(frame1, text = 'Next', bg = 'red', fg = 'black', command = lambda : confirm())
-bnext.grid( row = 4, column = 1,rowspan = 4, sticky = W+N+S, ipadx = 28)
+bnext = Button(frame1, text = 'Delete', bg = 'red', fg = 'black', command = confirm)
+bnext.grid( row = 4, column = 1,rowspan = 4, sticky = W+N+S, ipadx = 20)
 
 
 

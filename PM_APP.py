@@ -27,7 +27,8 @@ x_Left = int(root.winfo_screenwidth()/2 - 500)
 y_Top = int(root.winfo_screenheight()/2 - 300)
 # Write following format for center screen
 root.geometry("+{}+{}".format(x_Left, y_Top))
-
+root.lift()
+root.attributes("-topmost", True)
 
 
 def genrate():
