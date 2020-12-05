@@ -28,4 +28,3 @@ def decrypt(encryptedtext, key):
     plaintext_byteform = key.decrypt(encrypted_byteform)             #decrypting the text
     plaintext_in_stringform = plaintext_byteform.decode('utf-8')   #converting bytes to regular string
     return plaintext_in_stringform
-

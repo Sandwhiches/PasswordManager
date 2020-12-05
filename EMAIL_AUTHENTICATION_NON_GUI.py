@@ -1,5 +1,10 @@
 import smtplib
 import random
+from validate_email import validate_email #make sure to have the python modules: py3ds and validate_email
+
+#needs to be kept in a seperate file (maybe binary file) and we must import it 
+gmail_bot = 'JamesTheBot101@gmail.com'
+gmail_password = 'weirdo101'
 
 #generation of the login code using random module
 def passcode_generation():
@@ -8,9 +13,9 @@ def passcode_generation():
         passcode += str(random.randint(0,9)) 
     return passcode  
 
-#needs to be kept in a seperate file (maybe binary file) and we must import it 
-gmail_bot = 'JamesTheBot101@gmail.com'
-gmail_password = 'weirdo101'
+def email_exists(usermail):
+    is_valid = validate_email(usermail,verify=True)
+    return is_valid
 
 def email_authenticate(logincode,usermail):
     global gmail_bot
@@ -48,5 +53,4 @@ def email_authenticate(logincode,usermail):
     else:
         return False
 
-
-
+print(email_exists('joelkott023293203@gmail.com'))
