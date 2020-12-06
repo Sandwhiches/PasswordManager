@@ -79,7 +79,7 @@ def insertrecord():
 def reload():
     global heading
     mylist.delete(0, END)
-    loop = tabulate(show_all(), headers = ['SI.No', 'Username', 'Password', 'Website', 'Email', 'URL',])
+    loop = tabulate(show_all(key), headers = ['SI.No', 'Username', 'Password', 'Website', 'Email', 'URL',])
     loop = loop.split('\n')
     heading.set(loop[0])
     for row in loop[2:]:
