@@ -19,7 +19,6 @@ def checkemail():
 	subprocess.Popen(cmds, start_new_session = True)
 	exit()
 
-
 def goback():
 	cmds = ['python', 'LOGIN_UI.py']
 	subprocess.Popen(cmds, start_new_session=True)

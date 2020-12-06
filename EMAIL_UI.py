@@ -14,13 +14,14 @@ y_Top = int(login.winfo_screenheight()/2 - 300)
 login.geometry("+{}+{}".format(x_Left, y_Top))
 login.attributes("-topmost", True)
 
+code = passcode_generation()
+email_authenticate(code, get_email())
 
 def goback():
 	cmds = ['python', 'PM_PASSCHECK.py']
 	subprocess.Popen(cmds, start_new_session=True)
 	exit()
 
-code = passcode_generation()
 def confirm():
 	global code
 	# fetch pass from db, check pass

@@ -13,8 +13,11 @@ y_Top = int(login.winfo_screenheight()/2 - 300)
 login.geometry("+{}+{}".format(x_Left, y_Top))
 login.lift()
 login.attributes("-topmost", True)
-# def checkemail():
-#     cmds = ['s']
+
+def checkemail():
+	cmds = ['python', 'D_EMAIL_UI.py']
+	subprocess.Popen(cmds, start_new_session=True)
+	exit()
 
 def goback():
     cmds = ['python', 'PM_PASSCHECK.py']
@@ -60,7 +63,7 @@ password.grid(row = 1, column = 0, columnspan = 3,pady = (0, 10), ipady = 3)
 hidepass = Checkbutton(frame1, command = show_pass, bg = 'black', fg = 'black', activebackground = 'black', activeforeground = 'light green')
 hidepass.grid(row = 1, column = 4)
 
-bforget = Button(frame1, text = 'Forgot password?', relief = FLAT, anchor = W, bg = 'black', fg = 'red')
+bforget = Button(frame1, text = 'Forgot password?', relief = FLAT, anchor = W, bg = 'black', fg = 'red', command = checkemail)
 bforget.grid(row = 4, column = 0,rowspan = 4, ipady = 6, sticky = E+N+S, ipadx = 30)
 
 bnext = Button(frame1, text = 'Delete', bg = 'red', fg = 'black', command = confirm)
