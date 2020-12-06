@@ -80,7 +80,7 @@ if count == None or count == 0:
     icon.create_image(0, 0, image= createuser , anchor= NW )
     icon.grid(row = 0, column = 0)
 
-    sign_in = Button(frame2, text = 'Create account' , font = ('Helvetica', 10), command = signup, width = 20,bg = '#1ed760', fg = 'white')
+    sign_in = Button(frame2, text = 'Create account' , font = ('Helvetica', 10), command = signup, width = 20, fg = '#1ed760', bg = 'black',bd = 3, relief = GROOVE)
     sign_in.grid(row = 1, column = 0, ipady = 6)
 
 else:
