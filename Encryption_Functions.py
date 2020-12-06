@@ -14,7 +14,7 @@ def hasher(text):
     return hashed.hex()
 
 def check_hash(NormalText,HashedText):                      #checking whether the user inputed text matches the hashed value in the database
-    if hash(NormalText) == HashedText:
+    if hasher(NormalText) == HashedText:
         return True
     else:
         return False

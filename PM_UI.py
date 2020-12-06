@@ -112,7 +112,7 @@ def show_pass():
 
 var2 = StringVar()
 var2.set('Email')
-email_label = Label(frame1, textvariable = var2, width = 32, anchor = W, bg = 'black', fg = 'white')
+email_label = Label(frame1, textvariable = var2, width = 32, anchor = W, bg = '#161616', fg = 'white')
 email_label.grid( row = 0, column = 0, columnspan = 2, pady = (5, 0))
 
 email = Entry(frame1, highlightthickness = 1, highlightbackground = '#1ed760', width = 34)
@@ -120,7 +120,7 @@ email.grid( row = 1, column = 0, columnspan = 3, ipady = 3)
 
 var3 = StringVar()
 var3.set('Username')
-userlabel1 = Label(frame1, textvariable = var3, pady = 2, width = 32, anchor = 'w', bg = 'black', fg = 'white')
+userlabel1 = Label(frame1, textvariable = var3, pady = 2, width = 32, anchor = 'w', bg = '#161616', fg = 'white')
 userlabel1.grid( row = 2, column = 0, columnspan = 2, pady = (5, 0))
 
 username2 = Entry(frame1, highlightthickness = 1, highlightbackground = '#1ed760', width = 34)

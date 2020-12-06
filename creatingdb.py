@@ -32,7 +32,7 @@ def add_user(Passwd, User_acc_name, Email):
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # Adding another user to PasswordManager
-        c.execute(f"insert into Email_Password values('{hasher(Passwd)}', '{User_acc_name}', '{Email}')")
+        c.execute(f"insert into Email_Password values('{hasher(hasher(Passwd))}', '{User_acc_name}', '{Email}')")
         conn.commit()
 
     except Error as e:
@@ -90,7 +90,7 @@ def checkpass(passwd):
         c.execute(f"select Passwd from Email_Password where User_acc_name = '{check_active()}'")
         result = c.fetchall()[0][0]
         conn.close()
-        if check_hash(passwd, result):
+        if check_hash(hasher(passwd), result):
             return True
         return False 
 
