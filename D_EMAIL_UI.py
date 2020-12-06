@@ -15,33 +15,32 @@ login.geometry("+{}+{}".format(x_Left, y_Top))
 login.attributes("-topmost", True)
 
 code = passcode_generation()
-email_authenticate(code, get_email)
+email_authenticate(code, get_email())
 
 def goback():
-	cmds = ['python', 'PM_PASSCHECK.py']
-	subprocess.Popen(cmds, start_new_session=True)
-	exit()
+    cmds = ['python', 'PM_PASSCHECK.py']
+    subprocess.Popen(cmds, start_new_session=True)
+    exit()
 
 def confirm():
-	global code
-	# fetch pass from db, check pass
-	# and check if pass equal to code
-	if password.get() == code:
-        delete_user()
-		cmds = ['python', 'LOGIN_UI.py']
-		P = subprocess.Popen(cmds, start_new_session=True)
-		exit()
-	else:
-		var1.set('Wrong password, try again')
+    global code
+    # fetch pass from db, check pass
+    # and check if pass equal to code
+    if password.get() == code:
+        cmds = ['python', 'LOGIN_UI.py']
+        P = subprocess.Popen(cmds, start_new_session=True)
+        exit()
+    else:
+        var1.set('Wrong password, try again')
 x = 0
 def show_pass():
-	global x
-	if x:
-		password.configure(show = '*')
-		x = 0
-	else:
-		password.configure(show = '')
-		x = 1
+    global x
+    if x:
+        password.configure(show = '*')
+        x = 0
+    else:
+        password.configure(show = '')
+        x = 1
 
 
 var1 = StringVar()

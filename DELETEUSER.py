@@ -33,6 +33,7 @@ def confirm():
         exit()
     else:
         var1.set('Wrong password, try again')
+        
 x = 0
 def show_pass():
     global x
