@@ -1,7 +1,31 @@
 from tkinter import *
 from creatingdb import show_users, createdb, activeuser
 import subprocess
+from itertools import cycle
+from time import sleep
+import sys
 createdb()
+
+
+def rgb_to_hex(rgb):
+    return '#%02x%02x%02x' % rgb
+
+
+
+
+
+# colors
+colors = cycle(((0, 255, 0), (10, 255, 0), (20, 255, 0), (30, 255, 0), (40, 255, 0), (50, 255, 0), (60, 255, 0), (70, 255, 0), (80, 255, 0), (90, 255, 0), (100, 255, 0), (110, 255, 0), (120, 255, 0), (130, 255, 0), (140, 255, 0), (150, 255, 0), (160, 255, 0), (170, 255, 0), (180, 255, 0), (190, 255, 0), (200, 255, 0), (210, 255, 
+0), (220, 255, 0), (230, 255, 0), (240, 255, 0), (250, 255, 0), (255, 255, 0), (255, 245, 0), (255, 235, 0), (255, 225, 0), (255, 215, 0), (255, 205, 0), (255, 195, 0), (255, 185, 0), (255, 175, 0), (255, 165, 0), (255, 155, 0), (255, 145, 0), (255, 135, 0), (255, 125, 0), (255, 115, 0), (255, 105, 0), (255, 95, 0), (255, 85, 0), (255, 75, 0), (255, 65, 0), (255, 55, 0), (255, 45, 0), (255, 35, 0), (255, 25, 0), (255, 15, 0), (255, 5, 0), (255, 0, 0), (255, 0, 10), (255, 0, 20), (255, 0, 30), (255, 0, 40), (255, 0, 50), (255, 0, 60), (255, 0, 70), (255, 0, 80), (255, 0, 90), (255, 0, 100), (255, 0, 110), (255, 0, 120), (255, 0, 130), (255, 0, 140), (255, 0, 150), (255, 0, 160), (255, 0, 170), (255, 0, 180), (255, 0, 190), (255, 0, 200), (255, 0, 210), (255, 0, 220), (255, 0, 230), (255, 0, 240), (255, 0, 250), (255, 0, 255), (245, 0, 255), (235, 0, 255), (225, 0, 255), (215, 0, 255), (205, 0, 255), (195, 0, 255), (185, 0, 255), (175, 
+0, 255), (165, 0, 255), (155, 0, 255), (145, 0, 255), (135, 0, 255), (125, 0, 255), (115, 0, 255), (105, 0, 255), (95, 0, 255), (85, 0, 255), (75, 0, 255), (65, 0, 255), (55, 0, 255), (45, 0, 255), (35, 0, 255), (25, 0, 255), (15, 0, 255), (5, 0, 255), (0, 0, 255), (0, 10, 255), (0, 20, 255), (0, 30, 255), (0, 40, 
+255), (0, 50, 255), (0, 60, 255), (0, 70, 255), (0, 80, 255), (0, 90, 255), (0, 100, 255), (0, 110, 255), (0, 120, 255), (0, 130, 255), (0, 140, 255), (0, 150, 255), (0, 160, 255), (0, 170, 255), (0, 180, 255), (0, 190, 255), (0, 200, 255), (0, 210, 255), (0, 220, 255), (0, 230, 255), (0, 240, 255), (0, 250, 255)))
+
+def updatetitle():
+    welcome.configure(fg = rgb_to_hex(next(colors)))
+    root.after(500, updatetitle)
+
+
+
 
 root = Tk()
 root.geometry('800x600')
@@ -20,14 +44,15 @@ def signup():
     cmd = ['python', 'PM_UI.py']
     subprocess.Popen(cmd, start_new_session = True)
     exit()
+    sys.exit()
 
 # go to login window
-def login(user ):
+def login(user):
+    global loop
     activeuser(user)
     cmd = ['python', 'PM_PASSCHECK.py']
     subprocess.Popen(cmd, start_new_session = True)
-    exit()
-
+    sys.exit()
 
 # tkinter UI:
 # Welcome to~
@@ -69,7 +94,7 @@ else:
         icon = Canvas(frame2, width = 170, height = 170)
         icon.create_image(0, 0, image= createuser , anchor= NW )
         icon.grid(row = 0, column = len(show_users()))
-        sign_in = Button(frame2, text = 'Create account' , font = ('Helvetica', 10), command = signup, width = 20, fg = 'white', bg = '#1ed760')
+        sign_in = Button(frame2, text = 'Create account' , font = ('Helvetica', 10), command = signup, width = 20, fg = '#1ed760', bg = 'black',bd = 3, relief = GROOVE)
         sign_in.grid(row = 1, column = len(show_users()), ipady = 6)
     if len(show_users()) >= 4:
         root.geometry('900x600')
@@ -79,9 +104,7 @@ else:
         # Write following format for center screen
         root.geometry("+{}+{}".format(x_Left, y_Top))
 
-
-
-
+updatetitle()
 
 
 root.mainloop()

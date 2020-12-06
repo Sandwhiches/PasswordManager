@@ -55,38 +55,6 @@ def email_authenticate(logincode,usermail):
         else:
             return False
     
-<<<<<<< HEAD
-    subject = 'Login Code'
-
-    body = '''Hey There! Your login code for Password Manager(PM) is {0}
-    If this isn't you make sure that someone else isn't using your account!
-
-    Regards,
-    JamesTheBot
-    (The PM BOT)'''.format(logincode)
-
-
-    email_text = """\
-    From: {0}
-    To: {1}
-    Subject: {2}
-
-    {3}
-    """.format(gmail_bot, ", ".join(usermail), subject, body)
-    try:
-        server = smtplib.SMTP_SSL('smtp.gmail.com', 465)
-        server.ehlo()
-        server.login(gmail_bot, gmail_password)
-        server.sendmail(gmail_bot, usermail, email_text)
-        server.close()
-
-    except:
-        return False
-    return True
-
-
-=======
     else:
         return -1
->>>>>>> d701190af3b6850b69963689c2501d15407dc64b
 

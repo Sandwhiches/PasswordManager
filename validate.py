@@ -1,0 +1,25 @@
+from validate_email import validate_email
+
+def passcheck(passwd, parent_variable):
+    if len(passwd) < 10:
+        parent_variable.set('Password is too short (atleast 10 charas)')
+        return False
+    if not any(i.isdigit() for i in passwd) or not any(i.isalpha() for i in passwd):
+        parent_variable.set('Password must be alpanumeric')
+        return False
+    return True
+
+def emailcheck(email, parent_variable):
+    if validate_email(email):
+        if validate_email(email, verify = True):
+            parent_variable.set('Email')
+            return True
+        else:
+            parent_variable.set('Email does not exist')
+            return False
+    parent_variable.set('Email must be in proper form')
+    return False
+
+
+
+

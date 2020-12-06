@@ -1,5 +1,12 @@
 import sqlite3
 from sqlite3 import Error
+from Encryption_Functions import encrypted, hasher, decrypted, createkey, check_hash
+
+
+
+
+
+
 
 def createdb():
     try:
@@ -19,21 +26,19 @@ def createdb():
 
     conn.close()
 
-
 def add_user(Passwd, User_acc_name, Email):
     try:
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # Adding another user to PasswordManager
-        c.execute(f"insert into Email_Password values('{Passwd}', '{User_acc_name}', '{Email}')")
+        c.execute(f"insert into Email_Password values('{hashes(hashes(Passwd))}', '{User_acc_name}', '{Email}')")
         conn.commit()
 
     except Error as e:
         print('Error:', e)
 
     conn.close()
-
 
 def show_users():
     try:
@@ -51,6 +56,11 @@ def show_users():
         print('Error:', e)
 
     conn.close()
+
+def check_users(user):
+    if user in show_users():
+        return False
+    return True
 
 def delete_user():
     try:
@@ -80,7 +90,7 @@ def checkpass(passwd):
         c.execute(f"select Passwd from Email_Password where User_acc_name = '{check_active()}'")
         result = c.fetchall()[0][0]
         conn.close()
-        if passwd == result:
+        if check_hash(passwd, hasher(result)):
             return True
         return False 
 
@@ -175,6 +185,13 @@ def insert_password(Passwd, Registered_email, Site_app, User_name, URL):
         if URL == '':
             URL = '...'
 
+        key = createkey(check_active()[-1::-1] + 'N')
+        Passwd = encrypted(key, Passwd)
+        Registered_email = encrypted(keyRegistered_email)
+        Site_app = encrypted(key, Site_app)
+        User_name = encrypted(key, User_name)
+        URL = encrypted(key, URL)
+
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
@@ -190,11 +207,13 @@ def insert_password(Passwd, Registered_email, Site_app, User_name, URL):
 
 def remove_password(Passwd):
     try:
+        key = createkey(check_active()[-1::-1] + 'N')
+
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # delete passwords
-        query = f"delete from {check_active()} where Passwd = '{Passwd}'"
+        query = f"delete from {check_active()} where Passwd = '{enrypted(key, Passwd)}'"
         c.execute(query)
         conn.commit()
 
@@ -206,12 +225,15 @@ def remove_password(Passwd):
 
 def show_passwds():
     try:
+        key = createkey(check_active()[-1::-1] + 'N')
+
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # fetching passwords
         c.execute(f'select User_name, Passwd, Site_app, Registered_email, URL from {check_active()}')
         result = c.fetchall()
+        result = [decrypted(key, i) for i in result]
         conn.close()
         return result
 
