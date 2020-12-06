@@ -4,6 +4,7 @@ from Password_Generator import pass_generator
 from tkinter import *
 from tabulate import tabulate
 from itertools import cycle
+from validate import passcheck, webcheck
 from random import choice
 import subprocess
 
@@ -39,15 +40,18 @@ def genrate():
     password.insert(END, pass_generator())
 
 slpass = None
+slpasswd = None
 def selectt(event):
     global var1
     global slpass
+    global slpasswd
     user = mylist.get(mylist.curselection()).split(' ')
     user = [i for i in user if i != '']
 
     if len(user) == 1:
         return
     slpass = user[0]
+    slpasswd = user[-4]
     var1.set(f'Current selection :  {slpass}')
 
 def removerecord():
@@ -73,14 +77,18 @@ def find(event):
             mylist.see(i)
 
 def clipboard():
-    global slpass
+    global slpasswd
     root.clipboard_clear()
-    root.clipboard_append(slpass)
+    root.clipboard_append(slpasswd)
 
 def insertrecord():
-    insert_password(password.get(), email.get(), website.get(), username.get(), url.get(), key)
-    mylist.see(END)
-    reload()
+    webcheck(website.get(), webch)
+    passcheck(password.get(), passch)
+    if (webcheck(website.get(), webch) and passcheck(password.get(), passch)):
+        insert_password(password.get(), email.get(), website.get(), username.get(), url.get(), key)
+        mylist.see(END)
+        reload()
+ 
 
 def reload():
     global heading
@@ -130,7 +138,6 @@ def menu():
 	exit()
 
 
-    
 heading = StringVar()
 
 labelframe = LabelFrame(root, text = 'Add-Password', font = ('helevetica', 10), bg = lbback, fg = lbtext)
@@ -166,7 +173,9 @@ emaillabel.grid(row = 0, column = 0, columnspan =2)
 email = Entry(labelframe, highlightthickness = 1, highlightbackground = '#1ed760', width = 36)
 email.grid(row = 1, column = 0, ipady = 2, columnspan = 3)
 
-weblabel = Label(labelframe, text = 'Website', width = 32, anchor = W, bg = lbback, fg = hdtext)
+webch = StringVar()
+webch.set('Website')
+weblabel = Label(labelframe, textvariable = webch, width = 32, anchor = W, bg = lbback, fg = hdtext)
 weblabel.grid(row = 2, column = 0, columnspan =2)
 
 website = Entry(labelframe, highlightthickness = 1, highlightbackground = '#1ed760', width = 36)
@@ -184,7 +193,9 @@ urllabel.grid(row = 6, column = 0, columnspan = 2)
 url = Entry(labelframe, highlightthickness = 1, highlightbackground = '#1ed760', width = 36)
 url.grid( row = 7, column = 0, ipady = 2, columnspan = 3)
 
-passlabel = Label(labelframe, text = 'Password', width = 32, anchor = W, bg = lbback, fg = hdtext)
+passch = StringVar()
+passch.set('Password')
+passlabel = Label(labelframe, textvariable = passch, width = 32, anchor = W, bg = lbback, fg = hdtext)
 passlabel.grid(row = 8, column = 0, columnspan = 2)
 
 password = Entry(labelframe, highlightthickness = 1, highlightbackground = '#1ed760', width = 36)
