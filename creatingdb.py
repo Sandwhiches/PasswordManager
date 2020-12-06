@@ -262,7 +262,7 @@ def show_passwds(key):
         # fetching passwords
         c.execute(f'select User_name, Passwd, Site_app, Registered_email, URL from {check_active()}')
         result = c.fetchall()
-        result = [(decrypted(key, i[0]), decrypted(key, i[1]), decrypted(key, i[2]), decrypted(key, i[3]), decrypted(key, i[4])) for i in result]
+        result = [(i[0], i[1], i[2], i[3], i[4]) for i in result]
         # print(result)
         conn.close()
         return result
