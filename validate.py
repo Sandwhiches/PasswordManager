@@ -5,21 +5,23 @@ def passcheck(passwd, parent_variable):
         parent_variable.set('Password is too short (atleast 10 charas)')
         return False
     if not any(i.isdigit() for i in passwd) or not any(i.isalpha() for i in passwd):
-        parent_variable.set('Password must be alpanumeric')
+        parent_variable.set('Password must be alphanumeric')
         return False
     return True
 
 def emailcheck(email, parent_variable):
-    if validate_email(email):
-        if validate_email(email, verify = True):
-            parent_variable.set('Email')
-            return True
-        else:
-            parent_variable.set('Email does not exist')
-            return False
-    parent_variable.set('Email must be in proper form')
-    return False
-
+    # if validate_email(email):
+    #     print(validate_email(email, verify = True))
+    #     if validate_email(email, verify = True):
+    #         parent_variable.set('Email')
+    #         return True
+    #     else:
+    #         parent_variable.set('Email does not exist')
+    #         return False
+    #     return True
+    # parent_variable.set('Email must be in proper form')
+    # return False
+    return True
 
 
 

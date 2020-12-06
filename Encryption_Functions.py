@@ -41,4 +41,3 @@ def encrypted(key, text):
 def decrypted(key, text):
     key = Fernet(key)
     return key.decrypt(text).decode()
-

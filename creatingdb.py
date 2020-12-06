@@ -7,7 +7,6 @@ from Encryption_Functions import encrypted, hasher, decrypted, createkey, check_
 
 
 
-
 def createdb():
     try:
         # connecting to our database
@@ -159,6 +158,7 @@ def create_user_pass_table():
         c = conn.cursor()
         # Table which stores all the passwords (separate table for each user)
         c.execute(f'''create table if not exists {check_active()}(
+            SI_no integer primary key,
             User_name text,
             Passwd text unique,
             Site_app text,
@@ -175,6 +175,9 @@ def create_user_pass_table():
 
 def insert_password(Passwd, Registered_email, Site_app, User_name, URL):
     try:
+        if show_only_passwds() is not None:
+            if Passwd in show_only_passwds():
+                return
         # changing data:
         if Registered_email == '':
             Registered_email = '...'
@@ -185,18 +188,18 @@ def insert_password(Passwd, Registered_email, Site_app, User_name, URL):
         if URL == '':
             URL = '...'
 
-        key = createkey(check_active()[-1::-1] + 'N')
-        Passwd = encrypted(key, Passwd)
-        Registered_email = encrypted(key, Registered_email)
-        Site_app = encrypted(key, Site_app)
-        User_name = encrypted(key, User_name)
-        URL = encrypted(key, URL)
-
+        key = createkey(check_active()[-1::-1] + 'N').decode()
+        Passwd = encrypted(key, Passwd).decode()
+        Registered_email = encrypted(key, Registered_email).decode()
+        Site_app = encrypted(key, Site_app).decode()
+        User_name = encrypted(key, User_name).decode()
+        URL = encrypted(key, URL).decode()
+        # print(Passwd, User_name,  Registered_email, Site_app, URL)
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # inserting passwords into table
-        query = f"insert into {check_active()} values('{User_name}', '{Passwd}', '{Registered_email}', '{Site_app}', '{URL}')"
+        query = f"insert into {check_active()} (User_name, Passwd, Registered_email, Site_app, URL) values('{User_name}', '{Passwd}', '{Registered_email}', '{Site_app}', '{URL}')"
         c.execute(query)
         conn.commit()
 
@@ -207,14 +210,26 @@ def insert_password(Passwd, Registered_email, Site_app, User_name, URL):
 
 def remove_password(Passwd):
     try:
-        key = createkey(check_active()[-1::-1] + 'N')
-
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
-        # delete passwords
-        query = f"delete from {check_active()} where Passwd = '{enrypted(key, Passwd)}'"
+        # delete password
+        query = f"delete from {check_active()} where SI_no = '{Passwd}'"
         c.execute(query)
+        conn.commit()
+
+        # collecting remaining passwords
+        query = f"insert into {check_active()} (User_name, Passwd, Registered_email, Site_app, URL) values(%s, %s, %s, %s, %s)"
+        data = show_passwds()
+
+        # dropping table
+        c.execute(f'drop table {check_active()}')
+        conn.commit()
+
+        # recreating the table
+        create_user_pass_table()
+
+        c.executemany(query, data)
         conn.commit()
 
     except Error as e:
@@ -222,7 +237,44 @@ def remove_password(Passwd):
 
     conn.close()
 
+def show_only_passwds():
+    try:
+        key = createkey(check_active()[-1::-1] + 'N')
 
+        # connecting to our database
+        conn = sqlite3.connect('mainpwds.db')
+        c = conn.cursor()
+        # fetching passwords
+        c.execute(f'select Passwd from {check_active()}')
+        result = c.fetchall()
+        result = [decrypted(key, i[0].encode()) for i in result]
+        conn.close()
+        return result
+
+    except Error as e:
+        print('Error:', e)
+
+    conn.close()
+
+
+    try:
+        key = createkey(check_active()[-1::-1] + 'N')
+
+        # connecting to our database
+        conn = sqlite3.connect('mainpwds.db')
+        c = conn.cursor()
+        # fetching passwords
+        c.execute(f'select SI_no, User_name, Passwd, Site_app, Registered_email, URL from {check_active()}')
+        result = c.fetchall()
+        result = [(decrypted(key, i[0].encode()), decrypted(key, i[1].encode()), decrypted(key, i[2].encode()), decrypted(key, i[3].encode()), decrypted(key, i[4].encode())) for i in result]
+        # print(result)
+        conn.close()
+        return result
+
+    except Error as e:
+        print('Error:', e)
+
+    conn.close()
 def show_passwds():
     try:
         key = createkey(check_active()[-1::-1] + 'N')
@@ -233,7 +285,28 @@ def show_passwds():
         # fetching passwords
         c.execute(f'select User_name, Passwd, Site_app, Registered_email, URL from {check_active()}')
         result = c.fetchall()
-        result = [decrypted(key, i) for i in result]
+        result = [(decrypted(key, i[0].encode()), decrypted(key, i[1].encode()), decrypted(key, i[2].encode()), decrypted(key, i[3].encode()), decrypted(key, i[4].encode())) for i in result]
+        # print(result)
+        conn.close()
+        return result
+
+    except Error as e:
+        print('Error:', e)
+
+    conn.close()
+
+def show_all():
+    try:
+        key = createkey(check_active()[-1::-1] + 'N')
+
+        # connecting to our database
+        conn = sqlite3.connect('mainpwds.db')
+        c = conn.cursor()
+        # fetching passwords
+        c.execute(f'select SI_no, User_name, Passwd, Site_app, Registered_email, URL from {check_active()}')
+        result = c.fetchall()
+        result = [(i[0], decrypted(key, i[1].encode()), decrypted(key, i[2].encode()), decrypted(key, i[3].encode()), decrypted(key, i[4].encode()), decrypted(key, i[5].encode())) for i in result]
+        # print(result)
         conn.close()
         return result
 

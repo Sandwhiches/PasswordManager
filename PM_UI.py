@@ -5,7 +5,7 @@ import subprocess
 
 root = Tk()
 root.geometry('800x600')
-root.configure(bg = 'black')
+root.configure(bg = '#161616')
 root.title('PasswordManager')
 #calculate coordination of screen and window form
 x_Left = int(root.winfo_screenwidth()/2 - 400)
@@ -36,7 +36,6 @@ def quaility_assurance():
 			exit()
 
 		if not emailcheck(email.get(), var2):
-			print('f')
 			email_label.configure(fg = 'red')
 
 		if username2.get() == '':
@@ -127,13 +126,13 @@ username2 = Entry(frame1, highlightthickness = 1, highlightbackground = '#1ed760
 username2.grid( row = 3, column = 0, columnspan = 3, ipady = 3, pady = (0, 10))
 
 var1 = StringVar()
-label1 = Label( frame1, textvariable = var1, width = 32, anchor = W, bg = 'black', fg = 'white')
+label1 = Label( frame1, textvariable = var1, width = 32, anchor = W, bg = '#161616', fg = 'white')
 label1.grid(row = 4, column = 0, columnspan =2)
 
 entry1 = Entry(frame1 ,show = '*', highlightthickness = 1, highlightbackground = '#1ed760', width = 34)
 entry1.grid(row = 5, column = 0, ipady = 3, columnspan = 3)
 
-hidepass = Checkbutton(frame1, command = show_pass, bg = '#161616', fg = 'black', activebackground = 'black', activeforeground = 'light green')
+hidepass = Checkbutton(frame1, command = show_pass, bg = '#161616', fg = '#161616', activebackground = '#161616', activeforeground = 'light green')
 hidepass.grid(row = 5, column = 4)
 
 entry2 = Entry( frame1 ,show = '*', highlightthickness = 1, highlightbackground = '#1ed760', width = 34)
@@ -142,7 +141,7 @@ entry2.grid( row = 7, column = 0, ipady = 3, columnspan = 3,  pady = (0, 10))
 button3 = Button(frame1, text = '← Go back', relief = FLAT, anchor = 'w', bg = '#161616', fg = '#1ed760', command = change_frame)
 button3.grid( row = 8, column = 0, ipady = 8, ipadx = 25)
 
-button1 = Button(frame1, text = 'Next', bg = '#1ed760', fg = 'black', command = quaility_assurance)
+button1 = Button(frame1, text = 'Next', bg = '#1ed760', fg = '#161616', command = quaility_assurance)
 button1.grid( row = 8, column = 1, ipady = 8, ipadx = 25)
 
 check_pass()

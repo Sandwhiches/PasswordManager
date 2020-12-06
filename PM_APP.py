@@ -1,4 +1,4 @@
-from creatingdb import check_active, insert_password, show_passwds, remove_password
+from creatingdb import check_active, insert_password, remove_password, show_all
 from Password_Generator import pass_generator
 from tkinter import *
 from tabulate import tabulate
@@ -73,16 +73,15 @@ def insertrecord():
     mylist.see(END)
     reload()
 
-
 def reload():
     global heading
     mylist.delete(0, END)
-    loop = tabulate(show_passwds(), headers = ['Username', 'Password', 'Website', 'Email', 'URL',])
+    loop = tabulate(show_all(), headers = ['SI.no', 'Username', 'Password', 'Website', 'Email', 'URL',])
     loop = loop.split('\n')
     heading.set(loop[0])
     for row in loop[2:]:
         mylist.insert(END, row)
-        mylist.insert(END, '___________________________________________________________________________________________________________________________________________________________')
+        mylist.insert(END, '____________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________')
     mylist.see(END)
 
 def changecolor():
@@ -138,7 +137,7 @@ scrollbar = Scrollbar(root, bg = '#161616')
 scrollbar.pack(side = RIGHT, fill = Y)
 
 mylist = Listbox(root, yscrollcommand = scrollbar.set, xscrollcommand = scrollbar1.set, font = ('Courier New', 10), bg = 'white', fg ='grey', selectbackground = 'red')
-# reload()
+reload()
 mylist.pack(side = RIGHT, fill = BOTH, ipadx = 200, expand = YES, anchor = W)
 mylist.bind("<<ListboxSelect>>", selectt)
 
