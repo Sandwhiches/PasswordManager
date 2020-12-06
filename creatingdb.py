@@ -159,8 +159,8 @@ def create_user_pass_table():
         # Table which stores all the passwords (separate table for each user)
         c.execute(f'''create table if not exists {check_active()}(
             SI_no integer primary key,
-            User_name text,
-            Passwd text unique,
+            User_name text not null,
+            Passwd text unique not null,
             Site_app text,
             Registered_email text,
             URL text
