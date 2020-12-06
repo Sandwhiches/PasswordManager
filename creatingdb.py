@@ -1,6 +1,6 @@
 import sqlite3
 from sqlite3 import Error
-from Encryption_Functions import encrypted, hasher, decrypted, createkey, check_hash
+from Encryption_Functions import encrypted, hasher, decrypted, check_hash
 
 
 
@@ -173,10 +173,10 @@ def create_user_pass_table():
     conn.close()
 
 
-def insert_password(Passwd, Registered_email, Site_app, User_name, URL):
+def insert_password(Passwd, Registered_email, Site_app, User_name, URL, key):
     try:
-        if show_only_passwds() is not None:
-            if Passwd in show_only_passwds():
+        if show_only_passwds(key) is not None:
+            if Passwd in show_only_passwds(key):
                 return
         # changing data:
         if Registered_email == '':
@@ -188,7 +188,6 @@ def insert_password(Passwd, Registered_email, Site_app, User_name, URL):
         if URL == '':
             URL = '...'
 
-        key = createkey(check_active()[-1::-1] + 'N').decode()
         Passwd = encrypted(key, Passwd).decode()
         Registered_email = encrypted(key, Registered_email).decode()
         Site_app = encrypted(key, Site_app).decode()
@@ -208,7 +207,7 @@ def insert_password(Passwd, Registered_email, Site_app, User_name, URL):
 
     conn.close()
 
-def remove_password(Passwd):
+def remove_password(Passwd, key):
     try:
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
@@ -220,7 +219,7 @@ def remove_password(Passwd):
 
         # collecting remaining passwords
         query = f"insert into {check_active()} (User_name, Passwd, Registered_email, Site_app, URL) values(%s, %s, %s, %s, %s)"
-        data = show_passwds()
+        data = show_all(key)
 
         # dropping table
         c.execute(f'drop table {check_active()}')
@@ -237,10 +236,8 @@ def remove_password(Passwd):
 
     conn.close()
 
-def show_only_passwds():
+def show_only_passwds(key):
     try:
-        key = createkey(check_active()[-1::-1] + 'N')
-
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
@@ -256,29 +253,8 @@ def show_only_passwds():
 
     conn.close()
 
-
+def show_passwds(key):
     try:
-        key = createkey(check_active()[-1::-1] + 'N')
-
-        # connecting to our database
-        conn = sqlite3.connect('mainpwds.db')
-        c = conn.cursor()
-        # fetching passwords
-        c.execute(f'select SI_no, User_name, Passwd, Site_app, Registered_email, URL from {check_active()}')
-        result = c.fetchall()
-        result = [(decrypted(key, i[0].encode()), decrypted(key, i[1].encode()), decrypted(key, i[2].encode()), decrypted(key, i[3].encode()), decrypted(key, i[4].encode())) for i in result]
-        # print(result)
-        conn.close()
-        return result
-
-    except Error as e:
-        print('Error:', e)
-
-    conn.close()
-def show_passwds():
-    try:
-        key = createkey(check_active()[-1::-1] + 'N')
-
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
@@ -295,10 +271,8 @@ def show_passwds():
 
     conn.close()
 
-def show_all():
+def show_all(key):
     try:
-        key = createkey(check_active()[-1::-1] + 'N')
-
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()

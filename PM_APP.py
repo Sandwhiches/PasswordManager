@@ -30,6 +30,7 @@ root.geometry("+{}+{}".format(x_Left, y_Top))
 root.lift()
 root.attributes("-topmost", True)
 
+key = createkey(check_active()[-1::-1] + 'N').decode()
 
 def genrate():
     password.delete(0, END)
@@ -41,9 +42,10 @@ def selectt(event):
     global slpass
     user = mylist.get(mylist.curselection()).split(' ')
     user = [i for i in user if i != '']
+
     if len(user) == 1:
         return
-    slpass = user[-4]
+    slpass = user[0]
     var1.set(f'Current selection :  {slpass}')
 
 def removerecord():
@@ -69,14 +71,14 @@ def clipboard():
     root.clipboard_append(slpass)
 
 def insertrecord():
-    insert_password(password.get(), email.get(), website.get(), username.get(), url.get())
+    insert_password(password.get(), email.get(), website.get(), username.get(), url.get(), key)
     mylist.see(END)
     reload()
 
 def reload():
     global heading
     mylist.delete(0, END)
-    loop = tabulate(show_all(), headers = ['SI.no', 'Username', 'Password', 'Website', 'Email', 'URL',])
+    loop = tabulate(show_all(), headers = ['SI.No', 'Username', 'Password', 'Website', 'Email', 'URL',])
     loop = loop.split('\n')
     heading.set(loop[0])
     for row in loop[2:]:
