@@ -14,7 +14,7 @@ def hasher(text):
     return hashed.hex()
 
 def check_hash(NormalText,HashedText):                      #checking whether the user inputed text matches the hashed value in the database
-    if hash(NormalText) == HashedText:
+    if hasher(NormalText) == HashedText:
         return True
     else:
         return False
@@ -32,6 +32,7 @@ def createkey(passwd):
         )
     key = base64.urlsafe_b64encode(kdf.derive(passwd))  # Can only use kdf once
     return key
+
 def encrypted(key, text):
     key = Fernet(key)
     text = text.encode()
@@ -40,3 +41,4 @@ def encrypted(key, text):
 def decrypted(key, text):
     key = Fernet(key)
     return key.decrypt(text).decode()
+
