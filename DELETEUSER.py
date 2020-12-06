@@ -64,7 +64,7 @@ password.grid(row = 1, column = 0, columnspan = 3,pady = (0, 10), ipady = 3)
 hidepass = Checkbutton(frame1, command = show_pass, bg = '#161616', fg = '#161616', activebackground = '#161616', activeforeground = 'light green')
 hidepass.grid(row = 1, column = 4)
 
-bforget = Button(frame1, text = 'Alternative Delete', relief = FLAT, anchor = W, bg = '#161616', fg = 'red', command = checkemail)
+bforget = Button(frame1, text = 'Delete with Gmail', relief = FLAT, anchor = W, bg = '#161616', fg = 'red', command = checkemail)
 bforget.grid(row = 4, column = 0,rowspan = 4, ipady = 6, sticky = E+N+S, ipadx = 30)
 
 bnext = Button(frame1, text = 'Delete', bg = 'red', fg = '#161616', command = confirm)
