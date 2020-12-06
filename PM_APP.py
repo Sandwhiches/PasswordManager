@@ -152,7 +152,7 @@ scrollbar1.pack(fill = BOTH, side = BOTTOM)
 scrollbar = Scrollbar(root, bg = '#161616')
 scrollbar.pack(side = RIGHT, fill = Y)
 
-mylist = Listbox(root, yscrollcommand = scrollbar.set, xscrollcommand = scrollbar1.set, font = ('Courier New', 10), bg = 'black', fg = '#FFFAFA', selectbackground = '#1ed760')
+mylist = Listbox(root, yscrollcommand = scrollbar.set, xscrollcommand = scrollbar1.set, font = ('Courier New', 10), bg = 'black', fg = '#FFFAFA', selectbackground = '#1ed760', selectforeground = 'white')
 reload()
 mylist.pack(side = RIGHT, fill = BOTH, ipadx = 200, expand = YES, anchor = W)
 mylist.bind("<<ListboxSelect>>", selectt)
