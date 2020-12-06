@@ -14,8 +14,9 @@ y_Top = int(root.winfo_screenheight()/2 - 300)
 root.geometry("+{}+{}".format(x_Left, y_Top))
 root.lift()
 root.attributes("-topmost", True)
+root.configure(bg = '#161616')
 
-frame1 = Frame( root, bg = 'black')
+frame1 = Frame(root, bg = '#161616')
 frame1.place( anchor = 'c', relx = .5, rely = .45)
 
 
@@ -132,13 +133,13 @@ label1.grid(row = 4, column = 0, columnspan =2)
 entry1 = Entry(frame1 ,show = '*', highlightthickness = 1, highlightbackground = '#1ed760', width = 34)
 entry1.grid(row = 5, column = 0, ipady = 3, columnspan = 3)
 
-hidepass = Checkbutton(frame1, command = show_pass, bg = 'black', fg = 'black', activebackground = 'black', activeforeground = 'light green')
+hidepass = Checkbutton(frame1, command = show_pass, bg = '#161616', fg = 'black', activebackground = 'black', activeforeground = 'light green')
 hidepass.grid(row = 5, column = 4)
 
 entry2 = Entry( frame1 ,show = '*', highlightthickness = 1, highlightbackground = '#1ed760', width = 34)
 entry2.grid( row = 7, column = 0, ipady = 3, columnspan = 3,  pady = (0, 10))
 
-button3 = Button(frame1, text = '← Go back', relief = FLAT, anchor = 'w', bg = 'black', fg = '#1ed760', command = change_frame)
+button3 = Button(frame1, text = '← Go back', relief = FLAT, anchor = 'w', bg = '#161616', fg = '#1ed760', command = change_frame)
 button3.grid( row = 8, column = 0, ipady = 8, ipadx = 25)
 
 button1 = Button(frame1, text = 'Next', bg = '#1ed760', fg = 'black', command = quaility_assurance)
