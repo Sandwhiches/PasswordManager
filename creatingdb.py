@@ -218,8 +218,9 @@ def remove_password(Passwd, key):
         conn.commit()
 
         # collecting remaining passwords
-        query = f"insert into {check_active()} (User_name, Passwd, Registered_email, Site_app, URL) values(%s, %s, %s, %s, %s)"
-        data = show_all(key)
+        query = f"insert into {check_active()} (User_name, Passwd, Registered_email, Site_app, URL) values(?, ?, ?, ?, ?)"
+        data = show_passwds(key)
+        # print(data)
 
         # dropping table
         c.execute(f'drop table {check_active()}')
