@@ -27,6 +27,7 @@ def confirm():
     # fetch pass from db, check pass
     # and check if pass equal to code
     if password.get() == code:
+        delete_user()
         cmds = ['python', 'LOGIN_UI.py']
         P = subprocess.Popen(cmds, start_new_session=True)
         exit()
@@ -42,6 +43,10 @@ def show_pass():
         password.configure(show = '')
         x = 1
 
+def cut_email(email):
+	if len(email) >= 15:
+		return email[:15:]+'...'
+	return email
 
 var1 = StringVar()
 var1.set('Passcode')
@@ -53,7 +58,7 @@ frame1.place(anchor = 'c', relx = .5, rely = .45)
 goback = Button(login, command = goback, text = '← Go back', bg = '#161616', fg = 'red', relief = FLAT)
 goback.place(anchor = SW, relx = .03, rely = .97)
 
-pass_label = Label(frame1, text = f'A passcode has been sent to: {get_email()}', anchor = W, width =37, bg = '#161616', fg = 'white')
+pass_label = Label(frame1, text = f'A passcode has been sent to: {cut_email(get_email())}', anchor = W, width =37, bg = '#161616', fg = 'white')
 pass_label.grid(row = 0, column = 0, columnspan = 2)
 
 pass_label = Label(frame1, text = 'Check your emails spam for the code', anchor = W, width =37, bg = '#161616', fg = 'white')

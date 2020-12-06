@@ -9,6 +9,7 @@ import subprocess
 
 hdtext = 'white'
 btext, bback = 'white', '#1ed760'
+btext, bback = 'white', '#161616'
 lbtext, lbback = 'light green', '#161616'
 
 colors = ['red', '#1ed760','#332d2d' ,'#b266b2' ,'#00375d' ,'#0087db' ,'#20b2aa' ,'#008080' ,'#1fa782' ,'#ffb6b6' ,'#142f3a' ,'#000000' ,'#ffffff' ,'#d7e1a0' ,'#46a8e4' ,'#0087db' ,'#34478b' ,'#d9b469' ,'#73edff' ,'#28adff' ,'#74caff' ,'#85ffdd' ,'#b8ffeb' ,'#bff7ff' ,'#ffc0cb' ,'#a070a0' ,'#8c198c' ,'#fff8e7' ,'#15fb00' ,'#d9b469' ,'#ecebdf' ,'#8b4516' ,'#fdf56d' ,'#f8a193' ,'#8b8991' ,'#849b96' ,'#ecebdf' ,'#d9b469' ,'#2554c7' ,'#43301d' ,'#403737' ,'#00375d' ,'#6e2c35' ,'#d8bfcc', 'white']
@@ -61,8 +62,13 @@ def find(event):
         return
     mylist.selection_clear(0, END)
     for i in range(mylist.size()):
-        user = mylist.get(i)
-        if user.startswith(username1.get()):
+        web = mylist.get(i).split(' ')
+        web = [i for i in web if i != '']
+        if len(web) == 1:
+            continue
+        print(web)
+        web = web[-3]
+        if web.startswith(username1.get()):
             mylist.selection_set(i, i+1)
             mylist.see(i)
 
@@ -130,7 +136,7 @@ heading = StringVar()
 labelframe = LabelFrame(root, text = 'Add-Password', font = ('helevetica', 10), bg = lbback, fg = lbtext)
 labelframe.pack(side = LEFT, fill = BOTH)
 
-columns = Label(root, textvariable = heading, font = ('Courier New', 10), anchor = W, bg = bback, fg = btext)
+columns = Label(root, textvariable = heading, font = ('Courier New', 10), anchor = W, bg = '#161616', fg = 'light green')
 columns.pack(fill = BOTH)
 
 scrollbar1 = Scrollbar(root, orient='horizontal', bg = '#161616')
@@ -139,7 +145,7 @@ scrollbar1.pack(fill = BOTH, side = BOTTOM)
 scrollbar = Scrollbar(root, bg = '#161616')
 scrollbar.pack(side = RIGHT, fill = Y)
 
-mylist = Listbox(root, yscrollcommand = scrollbar.set, xscrollcommand = scrollbar1.set, font = ('Courier New', 10), bg = 'white', fg ='grey', selectbackground = 'red')
+mylist = Listbox(root, yscrollcommand = scrollbar.set, xscrollcommand = scrollbar1.set, font = ('Courier New', 10), bg = 'black', fg = '#FFFAFA', selectbackground = 'red')
 reload()
 mylist.pack(side = RIGHT, fill = BOTH, ipadx = 200, expand = YES, anchor = W)
 mylist.bind("<<ListboxSelect>>", selectt)
@@ -212,7 +218,7 @@ confirmdel.grid(row = 14, column = 0, columnspan = 3, ipady = 3)
 searchlabel = Label(labelframe, text = '-Search-Record------------------------------------------', font = ('helevetica', 10), anchor = W, width = 32, bg = lbback, fg = lbtext)
 searchlabel.grid(row = 15, column = 0, columnspan = 3, pady = (5,2)) 
 
-userlabel1 = Label(labelframe, text = 'Username', width = 32, anchor = W, bg = lbback, fg = hdtext)
+userlabel1 = Label(labelframe, text = 'Website', width = 32, anchor = W, bg = lbback, fg = hdtext)
 userlabel1.grid(row = 16, column = 0, columnspan =2)
 
 username1 = Entry(labelframe, highlightthickness= 1, highlightbackground = '#1ed760', width = 36, name = 'username1')
