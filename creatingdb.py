@@ -187,7 +187,7 @@ def insert_password(Passwd, Registered_email, Site_app, User_name, URL):
 
         key = createkey(check_active()[-1::-1] + 'N')
         Passwd = encrypted(key, Passwd)
-        Registered_email = encrypted(keyRegistered_email)
+        Registered_email = encrypted(key, Registered_email)
         Site_app = encrypted(key, Site_app)
         User_name = encrypted(key, User_name)
         URL = encrypted(key, URL)
