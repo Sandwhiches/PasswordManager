@@ -32,6 +32,7 @@ def createkey(passwd):
         )
     key = base64.urlsafe_b64encode(kdf.derive(passwd))  # Can only use kdf once
     return key
+
 def encrypted(key, text):
     key = Fernet(key)
     text = text.encode()
@@ -40,3 +41,4 @@ def encrypted(key, text):
 def decrypted(key, text):
     key = Fernet(key)
     return key.decrypt(text).decode()
+
