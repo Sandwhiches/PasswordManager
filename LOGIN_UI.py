@@ -79,7 +79,7 @@ for i in usernames:
         usernames.append(' ')
 if usernames == []:
     usernames = [' ', ' ', ' ', ' ', ' ']
-print(usernames)
+# print(usernames)
 
 use1 = StringVar()
 use1.set(f'Welcome back {usernames[0]}')
