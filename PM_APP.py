@@ -51,7 +51,7 @@ def selectt(event):
     if len(user) == 1:
         return
     slpass = user[0]
-    slpasswd = user[-3]
+    slpasswd = user[-4]
     var1.set(f'Current selection :  {slpass}')
 
 def removerecord():
@@ -70,7 +70,6 @@ def find(event):
         web = [i for i in web if i != '']
         if len(web) == 1:
             continue
-        print(web)
         web = web[-3]
         if web.startswith(username1.get()):
             mylist.selection_set(i, i+1)
@@ -106,7 +105,6 @@ def changecolor():
     hdtext = headlabelsc()
     lbtext, lbback = lbc[0](), lbc[1]()
     btext, bback = buttonc[0](), buttonc[1]()
-    print([hdtext, (lbtext, lbback), (btext, bback)])
 
     mylist.configure(fg = hdtext, bg = lbtext, selectbackground = choice(colors))
 
@@ -152,7 +150,7 @@ scrollbar1.pack(fill = BOTH, side = BOTTOM)
 scrollbar = Scrollbar(root, bg = '#161616')
 scrollbar.pack(side = RIGHT, fill = Y)
 
-mylist = Listbox(root, yscrollcommand = scrollbar.set, xscrollcommand = scrollbar1.set, font = ('Courier New', 10), bg = 'black', fg = '#FFFAFA', selectbackground = '#1ed760', selectforeground = 'white')
+mylist = Listbox(root, yscrollcommand = scrollbar.set, xscrollcommand = scrollbar1.set, font = ('Courier New', 10), bg = 'light green', fg = 'black', selectbackground = '#1ed760', selectforeground = 'white')
 reload()
 mylist.pack(side = RIGHT, fill = BOTH, ipadx = 200, expand = YES, anchor = W)
 mylist.bind("<<ListboxSelect>>", selectt)
