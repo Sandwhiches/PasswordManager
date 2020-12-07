@@ -51,7 +51,7 @@ def selectt(event):
     if len(user) == 1:
         return
     slpass = user[0]
-    slpasswd = user[-4]
+    slpasswd = user[-3]
     var1.set(f'Current selection :  {slpass}')
 
 def removerecord():

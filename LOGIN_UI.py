@@ -48,9 +48,7 @@ def signup():
 
 # go to login window
 def login(user):
-    print(user)
     activeuser(user)
-    print(check_active())
     cmd = ['python', 'PM_PASSCHECK.py']
     subprocess.Popen(cmd, start_new_session = True)
     sys.exit()
