@@ -1,5 +1,5 @@
 from tkinter import *
-from creatingdb import show_users, createdb, activeuser
+from creatingdb import show_users, createdb, activeuser, check_active
 import subprocess
 from itertools import cycle
 from time import sleep
@@ -48,8 +48,9 @@ def signup():
 
 # go to login window
 def login(user):
-    global loop
+    print(user)
     activeuser(user)
+    print(check_active())
     cmd = ['python', 'PM_PASSCHECK.py']
     subprocess.Popen(cmd, start_new_session = True)
     sys.exit()
@@ -72,6 +73,69 @@ frame2.place(anchor = 'c', relx = .5, rely = .7)
 images = ['user1.PNG', 'user2.PNG', 'user3.PNG', 'user4.PNG', 'user5.PNG']
 images = [PhotoImage(file = i) for i in images]
 
+usernames = show_users()
+for i in usernames:
+    if len(usernames) < 5:
+        usernames.append(' ')
+# print(usernames)
+
+use1 = StringVar()
+use1.set(f'Welcome back {usernames[0]}')
+user1 = Button(frame2, textvariable = use1, command = lambda : login(usernames[0]), font = ('Helvetica', 10), width = 20, fg = '#1ed760', bg = 'black', bd = 3, relief = GROOVE)
+user1.grid(row = 1, column = 0, ipady = 6)
+user1.grid_remove()
+icon1 = Canvas(frame2, width=170, height=170)
+icon1.create_image(0, 0, image=images[0], anchor=NW)
+icon1.grid(row=0, column=0)
+icon1.grid_remove()
+
+use2 = StringVar()
+use2.set(f'Welcome back {usernames[1]}')
+user2 = Button(frame2, textvariable = use2, command = lambda : login(usernames[1]), font = ('Helvetica', 10), width = 20, fg = '#1ed760', bg = 'black', bd = 3, relief = GROOVE)
+user2.grid(row = 1, column = 1, ipady = 6)
+user2.grid_remove()
+icon2 = Canvas(frame2, width=170, height=170)
+icon2.create_image(0, 0, image=images[1], anchor=NW)
+icon2.grid(row=0, column=1)
+icon2.grid_remove()
+
+use3 = StringVar()
+use3.set(f'Welcome back {usernames[2]}')
+user3 = Button(frame2, textvariable = use3, command = lambda : login(usernames[2]), font = ('Helvetica', 10), width = 20, fg = '#1ed760', bg = 'black', bd = 3, relief = GROOVE)
+user3.grid(row = 1, column = 2, ipady = 6)
+user3.grid_remove()
+icon3 = Canvas(frame2, width=170, height=170)
+icon3.create_image(0, 0, image=images[2], anchor=NW)
+icon3.grid(row=0, column=2)
+icon3.grid_remove()
+
+use4 = StringVar()
+use4.set(f'Welcome back {usernames[3]}')
+user4 = Button(frame2, textvariable = use4, command = lambda : login(usernames[3]), font = ('Helvetica', 10), width = 20, fg = '#1ed760', bg = 'black', bd = 3, relief = GROOVE)
+user4.grid(row = 1, column = 3, ipady = 6)
+user4.grid_remove()
+icon4 = Canvas(frame2, width=170, height=170)
+icon4.create_image(0, 0, image=images[3], anchor=NW)
+icon4.grid(row=0, column=3)
+icon4.grid_remove()
+
+use5 = StringVar()
+use5.set(f'Welcome back {usernames[4]}')
+user5 = Button(frame2, textvariable = use5, command = lambda : login(usernames[4]), font = ('Helvetica', 10), width = 20, fg = '#1ed760', bg = 'black', bd = 3, relief = GROOVE)
+user5.grid(row = 1, column = 4, ipady = 6)
+user5.grid_remove()
+icon5 = Canvas(frame2, width=170, height=170)
+icon5.create_image(0, 0, image=images[4], anchor=NW)
+icon5.grid(row=0, column=4)
+icon5.grid_remove()
+
+users = [(user1, icon1), (user2, icon2), (user3, icon3), (user4, icon4), (user5, icon5)]
+
+
+
+
+
+
 createuser = PhotoImage(file = 'createuser.PNG')
 count = len(show_users())
 if count == None or count == 0:
@@ -84,12 +148,10 @@ if count == None or count == 0:
     sign_in.grid(row = 1, column = 0, ipady = 6)
 
 else:
-    for i, j in enumerate(show_users()):
-        icon = Canvas(frame2, width = 170, height = 170)
-        icon.create_image(0, 0, image = images[i], anchor=NW)
-        icon.grid(row = 0, column = i)
-        log_in = Button(frame2, text = f'Welcome back {j}', command = lambda : login(j), font = ('Helvetica', 10), width = 20, fg = '#1ed760', bg = 'black', bd = 3, relief = GROOVE)
-        log_in.grid(row = 1, column = i, ipady = 6)
+    for i in range(len(show_users())):
+        users[i][1].grid()
+        users[i][0].grid()
+
     if len(show_users()) != 5:
         icon = Canvas(frame2, width = 170, height = 170)
         icon.create_image(0, 0, image= createuser , anchor= NW )
