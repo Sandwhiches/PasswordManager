@@ -29,7 +29,7 @@ def passcheck(passwd, parent_variable):
 
 
 def emailcheck(email, parent_variable):
-    if validate_email(email)
+    if validate_email(email):
         return True
     parent_variable.set('Email must be in proper form')
     return False
