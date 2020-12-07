@@ -77,7 +77,9 @@ usernames = show_users()
 for i in usernames:
     if len(usernames) < 5:
         usernames.append(' ')
-# print(usernames)
+if usernames == []:
+    usernames = [' ', ' ', ' ', ' ', ' ']
+print(usernames)
 
 use1 = StringVar()
 use1.set(f'Welcome back {usernames[0]}')
