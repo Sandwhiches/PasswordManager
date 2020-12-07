@@ -1,5 +1,5 @@
 from tkinter import *
-from creatingdb import add_user, activeuser, create_user_pass_table, check_users
+from creatingdb import add_user, activeuser, create_user_pass_table, check_users, check_emails
 from validate import passcheck, emailcheck
 from Encryption_Functions import createkey
 import subprocess
@@ -25,7 +25,7 @@ def quaility_assurance():
 	global y
 	if y == True:
 		# checks user input
-		if emailcheck(email.get(), var2) and username2.get() != '' and check_users(username2.get()):
+		if emailcheck(email.get(), var2) and username2.get() != '' and check_users(username2.get()) and check_emails(email.get()):
 			# adding user data to database
 			add_user(entry1.get(), username2.get(), email.get())
 			activeuser(username2.get())
@@ -38,6 +38,14 @@ def quaility_assurance():
 		if not emailcheck(email.get(), var2):
 			email_label.configure(fg = 'red')
 
+		elif not check_emails(email.get()):
+			email_label.configure(fg = 'red')
+			var2.set('Email already registered')
+
+		else:
+			email_label.configure(fg = 'white')
+			var2.set('Email')
+			
 		if username2.get() == '':
 			userlabel1.configure(fg = 'red')
 			var3.set('Enter a Username')

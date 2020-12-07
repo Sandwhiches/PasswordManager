@@ -61,6 +61,25 @@ def check_users(user):
         return False
     return True
 
+def check_emails(email):
+    try:
+        # connecting to our database
+        conn = sqlite3.connect('mainpwds.db')
+        c = conn.cursor()
+        # fetching all the users
+        c.execute('select Email from Email_Password')
+        result = c.fetchall()
+        result = [i[0] for i in result]
+        conn.close()
+        if email in result:
+            return False
+        return True
+
+    except Error as e:
+        print('Error:', e)
+
+    conn.close()
+
 def delete_user():
     try:
         # connecting to our database
