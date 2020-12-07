@@ -279,7 +279,7 @@ def show_passwds(key):
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
         # fetching passwords
-        c.execute(f'select User_name, Passwd, Site_app, Registered_email, URL from {check_active()}')
+        c.execute(f'select User_name, Passwd, Registered_email, Site_app, URL from {check_active()}')
         result = c.fetchall()
         result = [(i[0], i[1], i[2], i[3], i[4]) for i in result]
         # print(result)
