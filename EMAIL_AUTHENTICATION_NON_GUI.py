@@ -9,15 +9,16 @@ gmail_password = 'weirdo101'
 #generation of the login code using random module
 def passcode_generation():
     passcode = ''
-    for i in range(10):
+    for i in range(6):
         passcode += str(random.randint(0,9)) 
     return passcode  
 
 def email_authenticate(logincode,usermail):
     subject = 'Login Code'
 
-    body = '''Hey There! Your login code for Password Manager(PM) is {0}
-    If this isn't you make sure that someone else isn't using your account!
+    body = '''Hey There! 
+Your login code for Password Manager(PM) is {0}
+If this isn't you make sure that someone else isn't using your account!
 
     Regards,
     JamesTheBot
