@@ -309,6 +309,74 @@ def show_all(key):
 
     conn.close()
 
+def get_record(key, rowno):
+    try:
+        # connecting to our database
+        conn = sqlite3.connect('mainpwds.db')
+        c = conn.cursor()
+        # fetching passwords
+        c.execute(f'select User_name, Passwd, Site_app, Registered_email, URL from {check_active()} where SI_no = {rowno}')
+        result = c.fetchall()
+        result = [(decrypted(key, i[0].encode()), decrypted(key, i[1].encode()), decrypted(key, i[2].encode()), decrypted(key, i[3].encode()), decrypted(key, i[4].encode())) for i in result]
+        result = result[0]
+        conn.close()
+        return result
+
+    except Error as e:
+        print('Error:', e)
+
+    conn.close()
+
+
+def update_record(key, rowno, Passwd, Registered_email, Site_app, User_name, URL):
+    try:
+        # connecting to our database
+        conn = sqlite3.connect('mainpwds.db')
+        c = conn.cursor()
+        if show_only_passwds(key) is not None:
+            if Passwd in show_only_passwds(key):
+                return
+
+        # changing data:
+        if Registered_email == '':
+            Registered_email = '...'
+        if Site_app == '':
+            Site_app = '...'
+        if User_name == '':
+            User_name = '...'
+        if URL == '':
+            URL = '...'
+
+        Passwd = encrypted(key, Passwd).decode()
+        Registered_email = encrypted(key, Registered_email).decode()
+        Site_app = encrypted(key, Site_app).decode()
+        User_name = encrypted(key, User_name).decode()
+        URL = encrypted(key, URL).decode()
+
+        # updating records
+        c.execute(f"update '{check_active()}' set User_name = '{User_name}', Passwd = '{Passwd}', Site_app = '{Site_app}', Registered_email = '{Registered_email}', URL = '{URL}' where SI_no = {rowno}")
+        conn.commit()
+        conn.close()
+
+    except Error as e:
+        print('Error:', e)
+
+    conn.close()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 def show_tables():
     try:

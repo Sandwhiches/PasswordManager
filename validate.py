@@ -14,18 +14,15 @@ def passcheck(passwd, parent_variable):
     return True
 
 # def emailcheck(email, parent_variable):
-    # if validate_email(email):
-    #     print(validate_email(email, verify = True))
-    #     if validate_email(email, verify = True):
-    #         parent_variable.set('Email')
-    #         return True
-    #     else:
-    #         parent_variable.set('Email does not exist')
-    #         return False
-    #     return True
-    # parent_variable.set('Email must be in proper form')
-    # return False
-    # return True
+#     if validate_email(email):
+#         if validate_email(email, verify = True):
+#             parent_variable.set('Email')
+#             return True
+#         else:
+#             parent_variable.set('Email does not exist')
+#             return False
+#     parent_variable.set('Email must be in proper form')
+#     return False
 
 
 def emailcheck(email, parent_variable):
