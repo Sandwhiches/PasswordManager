@@ -51,7 +51,7 @@ def selectt(event):
     if len(user) == 1:
         return
     slpass = user[0]
-    slpasswd = user[-3]
+    slpasswd = user[-4]
     var1.set(f'Current selection :  {slpass}')
 
 def removerecord():
@@ -152,7 +152,7 @@ scrollbar1.pack(fill = BOTH, side = BOTTOM)
 scrollbar = Scrollbar(root, bg = '#161616')
 scrollbar.pack(side = RIGHT, fill = Y)
 
-mylist = Listbox(root, yscrollcommand = scrollbar.set, xscrollcommand = scrollbar1.set, font = ('Courier New', 10), bg = 'black', fg = '#FFFAFA', selectbackground = '#1ed760', selectforeground = 'white')
+mylist = Listbox(root, yscrollcommand = scrollbar.set, xscrollcommand = scrollbar1.set, font = ('Courier New', 10), bg = 'light green', fg = 'black', selectbackground = 'white', selectforeground = '#1ed760')
 reload()
 mylist.pack(side = RIGHT, fill = BOTH, ipadx = 200, expand = YES, anchor = W)
 mylist.bind("<<ListboxSelect>>", selectt)
