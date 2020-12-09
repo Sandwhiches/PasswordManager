@@ -333,9 +333,6 @@ def update_record(key, rowno, Passwd, Registered_email, Site_app, User_name, URL
         # connecting to our database
         conn = sqlite3.connect('mainpwds.db')
         c = conn.cursor()
-        if show_only_passwds(key) is not None:
-            if Passwd in show_only_passwds(key):
-                return
 
         # changing data:
         if Registered_email == '':
@@ -362,19 +359,6 @@ def update_record(key, rowno, Passwd, Registered_email, Site_app, User_name, URL
         print('Error:', e)
 
     conn.close()
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

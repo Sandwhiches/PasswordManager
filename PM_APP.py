@@ -40,12 +40,15 @@ def genrate():
     password.delete(0, END)
     password.insert(END, pass_generator())
 
+URL = None
 slpass = None
 slpasswd = None
 def selectt(event):
     global var1
     global slpass
     global slpasswd
+    global URL
+
     user = mylist.get(mylist.curselection()).split(' ')
     user = [i for i in user if i != '']
 
@@ -53,6 +56,7 @@ def selectt(event):
         return
     slpass = user[0]
     slpasswd = user[-4]
+    URL = user[-1]
     var1.set(f'Current selection :  {slpass}')
 
     if edit:
@@ -89,10 +93,15 @@ def find(event):
             mylist.selection_set(i, i+1)
             mylist.see(i)
 
-def clipboard():
+def clipboard(chk):
     global slpasswd
-    root.clipboard_clear()
-    root.clipboard_append(slpasswd)
+    global URL
+    if chk:
+        root.clipboard_clear()
+        root.clipboard_append(slpasswd)
+    else:
+        root.clipboard_clear()
+        root.clipboard_append(URL)
 
 def insert_record():
     webcheck(website.get(), webch)
@@ -125,7 +134,6 @@ def edit_mode():
         URLvar.set('URL (edit)')
         bnext.configure(command = edit_record)
         bvar.set('EditPass')
-        edit_mode_color('red')
     else:
         labelframe.configure(text = 'Add-Password')
         confirm4.configure(fg = btext)
@@ -137,17 +145,6 @@ def edit_mode():
         URLvar.set('URL')
         bnext.configure(command = insert_record)
         bvar.set('Confirm')
-        edit_mode_color(lbtext)
-
-def edit_mode_color(lcolor):
-    labelframe.configure(fg = lcolor)
-
-
-
-
-
-
-
 
 
 def reload():
@@ -182,6 +179,7 @@ def changecolor():
     confirm2.configure(bg = bback, fg = btext)
     confirm3.configure(bg = bback, fg = btext)
     confirm4.configure(bg = bback, fg = btext)
+    confirm5.configure(bg = bback, fg = btext)
 
     emaillabel.configure(bg = lbback, fg = hdtext)
     weblabel.configure(bg = lbback, fg = hdtext)
@@ -318,14 +316,17 @@ edivar.set('Edit mode : (OFF)')
 confirm4 = Button(labelframe, textvariable = edivar, width = 32, bg = bback, fg = btext, command = edit_mode)
 confirm4.grid(row = 19, column = 0, columnspan = 3, ipady = 3)
 
-confirm1 = Button(labelframe, text = 'Copy to clipboard', width = 32, bg = bback, fg = btext, command = clipboard)
+confirm1 = Button(labelframe, text = 'Copy password', width = 32, bg = bback, fg = btext, command = lambda : clipboard(1))
 confirm1.grid(row = 20, column = 0, columnspan = 3, ipady = 3)
 
+confirm5 = Button(labelframe, text = 'Copy URL', width = 32, bg = bback, fg = btext, command = lambda : clipboard(0))
+confirm5.grid(row = 21, column = 0, columnspan = 3, ipady = 3)
+
 confirm2 = Button(labelframe, text = 'Change Color Theme', width = 32, bg = bback, fg = btext, command = changecolor)
-confirm2.grid(row = 21, column = 0, columnspan = 3, ipady = 3)
+confirm2.grid(row = 22, column = 0, columnspan = 3, ipady = 3)
 
 confirm3 = Button(labelframe, text = 'Log Out', width = 32, bg = bback, fg = btext, command = menu)
-confirm3.grid(row = 22, column = 0, columnspan = 3, ipady = 3)
+confirm3.grid(row = 23, column = 0, columnspan = 3, ipady = 3)
 
 
 root.mainloop()
