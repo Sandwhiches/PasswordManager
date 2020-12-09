@@ -10,9 +10,9 @@ from random import choice
 import subprocess
 
 hdtext = 'white'
-# btext, bback = 'white', '#1ed760'
-btext, bback = '#add8e6', '#001B2E'
-lbtext, lbback = '#51acca', '#161616'
+btext, bback = 'white', '#1ed760'
+# btext, bback = '#add8e6', '#001B2E'
+lbtext, lbback = 'light green', '#161616'
 
 colors = ['red', '#1ed760','#332d2d' ,'#b266b2' ,'#00375d' ,'#0087db' ,'#20b2aa' ,'#008080' ,'#1fa782' ,'#ffb6b6' ,'#142f3a' ,'#000000' ,'#ffffff' ,'#d7e1a0' ,'#46a8e4' ,'#0087db' ,'#34478b' ,'#d9b469' ,'#73edff' ,'#28adff' ,'#74caff' ,'#85ffdd' ,'#b8ffeb' ,'#bff7ff' ,'#ffc0cb' ,'#a070a0' ,'#8c198c' ,'#fff8e7' ,'#15fb00' ,'#d9b469' ,'#ecebdf' ,'#8b4516' ,'#fdf56d' ,'#f8a193' ,'#8b8991' ,'#849b96' ,'#ecebdf' ,'#d9b469' ,'#2554c7' ,'#43301d' ,'#403737' ,'#00375d' ,'#6e2c35' ,'#d8bfcc', 'white']
 
@@ -23,12 +23,12 @@ lbc = (lambda : choice(colors), lambda : choice(colors))
 
 
 root = Tk()
-root.geometry('1000x625')
+root.geometry('1000x650')
 root.title(f'PasswordManager\\User\\{check_active()}')
 root.configure(bg = '#161616')
 #calculate coordination of screen and window form
 x_Left = int(root.winfo_screenwidth()/2 - 500)
-y_Top = int(root.winfo_screenheight()/2 - 300)
+y_Top = int(root.winfo_screenheight()/2 - 325)
 # Write following format for center screen
 root.geometry("+{}+{}".format(x_Left, y_Top))
 root.lift()
@@ -128,7 +128,7 @@ def edit_mode():
         edit_mode_color('red')
     else:
         labelframe.configure(text = 'Add-Password')
-        confirm4.configure(fg = '#add8e6')
+        confirm4.configure(fg = btext)
         edivar.set('Edit mode :  (OFF)')
         emavar.set('Registered Email')
         usavar.set('Username')
@@ -137,13 +137,10 @@ def edit_mode():
         URLvar.set('URL')
         bnext.configure(command = insert_record)
         bvar.set('Confirm')
-        edit_mode_color('#51acca')
+        edit_mode_color(lbtext)
 
 def edit_mode_color(lcolor):
     labelframe.configure(fg = lcolor)
-    removlabel.configure(fg = lcolor)
-    searchlabel.configure(fg = lcolor)
-    optlabel.configure(fg = lcolor)
 
 
 
@@ -206,7 +203,7 @@ labelframe = LabelFrame(root, text = 'Add-Password', font = ('helevetica', 10), 
 labelframe.pack(side = LEFT, fill = BOTH)
 
 heading = StringVar()
-columns = Label(root, textvariable = heading, font = ('Courier New', 10), anchor = W, bg = 'black', fg = '#add8e6')
+columns = Label(root, textvariable = heading, font = ('Courier New', 10), anchor = W, bg = '#1ed760', fg = 'white')
 columns.pack(fill = BOTH)
 
 scrollbar1 = Scrollbar(root, orient='horizontal', bg = '#161616')
@@ -216,7 +213,7 @@ scrollbar = Scrollbar(root, bg = '#161616')
 scrollbar.pack(side = RIGHT, fill = Y)
 
 
-mylist = Listbox(root, yscrollcommand=scrollbar.set, xscrollcommand=scrollbar1.set, font=('Courier New', 10), bg='white', fg='#00375d', selectbackground='red', selectforeground='white')
+mylist = Listbox(root, yscrollcommand=scrollbar.set, xscrollcommand=scrollbar1.set, font=('Courier New', 10), bg='white', fg='grey', selectbackground='red', selectforeground='white')
 reload()
 mylist.pack(side = RIGHT, fill = BOTH, ipadx = 200, expand = YES, anchor = W)
 mylist.bind("<<ListboxSelect>>", selectt)
