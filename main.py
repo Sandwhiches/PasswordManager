@@ -1,4 +1,5 @@
 from tkinter import *
+from EMAIL_AUTHENTICATION_NON_GUI import passcode_generation, email_authenticate
 from creatingdb import *
 from itertools import cycle
 from Encryption_Functions import createkey
@@ -6,7 +7,6 @@ from tabulate import tabulate
 from validate import *
 from Password_Generator import pass_generator
 from random import choice
-from assets import *
 
 
 
@@ -16,12 +16,12 @@ login window--------------------------------------------------------------------
 '''
 createdb()
 
-print(images)
 
 def open_login():
-	global images, createuser
+	global images, createuser, ck
 
 	login = Tk()
+	login.title('PasswordManager')
 	login.geometry('800x600')
 	login.configure(bg = 'black')
 	#calculate coordination of screen and window form
@@ -41,12 +41,10 @@ def open_login():
 	0, 255), (165, 0, 255), (155, 0, 255), (145, 0, 255), (135, 0, 255), (125, 0, 255), (115, 0, 255), (105, 0, 255), (95, 0, 255), (85, 0, 255), (75, 0, 255), (65, 0, 255), (55, 0, 255), (45, 0, 255), (35, 0, 255), (25, 0, 255), (15, 0, 255), (5, 0, 255), (0, 0, 255), (0, 10, 255), (0, 20, 255), (0, 30, 255), (0, 40, 
 	255), (0, 50, 255), (0, 60, 255), (0, 70, 255), (0, 80, 255), (0, 90, 255), (0, 100, 255), (0, 110, 255), (0, 120, 255), (0, 130, 255), (0, 140, 255), (0, 150, 255), (0, 160, 255), (0, 170, 255), (0, 180, 255), (0, 190, 255), (0, 200, 255), (0, 210, 255), (0, 220, 255), (0, 230, 255), (0, 240, 255), (0, 250, 255)))
 
+	ck = True
 	def updatetitle():
-		try:
-			welcome.configure(fg = rgb_to_hex(next(colors)))
-			login.after(500, updatetitle)
-		except:
-			return
+		welcome.configure(fg = rgb_to_hex(next(colors)))
+		login.after(500, lambda : updatetitle())
 
 	# go to sign-in window
 	def sign_up():
@@ -77,6 +75,10 @@ def open_login():
 			usernames.append(' ')
 	if usernames == []:
 		usernames = [' ', ' ', ' ', ' ', ' ']
+
+	images = ['user1.PNG', 'user2.PNG', 'user3.PNG', 'user4.PNG', 'user5.PNG']
+	images = [PhotoImage(file = i) for i in images]
+	createuser = PhotoImage(file = 'createuser.PNG')
 
 	use1 = StringVar()
 	use1.set(f'Welcome back {usernames[0]}')
@@ -400,8 +402,7 @@ def open_userlogin():
 email window---------------------------------------------------------------------------------------------------------------------------------------------------------
 '''
 def open_email():
-	global x
-	from EMAIL_AUTHENTICATION_NON_GUI import passcode_generation, email_authenticate
+	global x, code
 	p_email = Tk()
 	p_email.title(f'PasswordManager\\User\\{check_active()}')
 	p_email.geometry('800x600')
@@ -554,7 +555,7 @@ def open_duser():
 # delete email window-----------------------------------------------------------------------------------------------------------------------------------------------------
 # '''
 def open_demail():
-	from EMAIL_AUTHENTICATION_NON_GUI import passcode_generation, email_authenticate
+	global x, code
 	d_pemail = Tk()
 	d_pemail.title(f'PasswordManager\\User\\{check_active()}')
 	d_pemail.geometry('800x600')

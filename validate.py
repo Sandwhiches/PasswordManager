@@ -13,6 +13,7 @@ def passcheck(passwd, parent_variable):
     parent_variable.set('Password')
     return True
 
+
 # def emailcheck(email, parent_variable):
 #     if validate_email(email):
 #         if validate_email(email, verify = True):
@@ -31,7 +32,6 @@ def emailcheck(email, parent_variable):
     parent_variable.set('Email must be in proper form')
     return False
 
-    
 
 def webcheck(web, parent_variable):
     if web == '':
