@@ -6,6 +6,7 @@ from tabulate import tabulate
 from validate import *
 from Password_Generator import pass_generator
 from random import choice
+from assets import *
 
 
 
@@ -15,10 +16,11 @@ login window--------------------------------------------------------------------
 '''
 createdb()
 
+print(images)
 
 def open_login():
-
 	global images, createuser
+
 	login = Tk()
 	login.geometry('800x600')
 	login.configure(bg = 'black')
@@ -31,7 +33,7 @@ def open_login():
 	login.attributes("-topmost", True)
 
 	def rgb_to_hex(rgb):
-	    return '#%02x%02x%02x' % rgb
+		return '#%02x%02x%02x' % rgb
 
 	# colors
 	colors = cycle(((0, 255, 0), (10, 255, 0), (20, 255, 0), (30, 255, 0), (40, 255, 0), (50, 255, 0), (60, 255, 0), (70, 255, 0), (80, 255, 0), (90, 255, 0), (100, 255, 0), (110, 255, 0), (120, 255, 0), (130, 255, 0), (140, 255, 0), (150, 255, 0), (160, 255, 0), (170, 255, 0), (180, 255, 0), (190, 255, 0), (200, 255, 0), (210, 255, 
@@ -68,9 +70,6 @@ def open_login():
 
 	frame2 = Frame(login, bg = 'white')
 	frame2.place(anchor = 'c', relx = .5, rely = .7)
-
-	images = ['user1.PNG', 'user2.PNG', 'user3.PNG', 'user4.PNG', 'user5.PNG']
-	images = [PhotoImage(file = i) for i in images]
 
 	usernames = show_users()
 	for i in usernames:
@@ -131,7 +130,6 @@ def open_login():
 
 	users = [(user1, icon1), (user2, icon2), (user3, icon3), (user4, icon4), (user5, icon5)]
 
-	createuser = PhotoImage(file = 'createuser.PNG')
 	count = len(show_users())
 	if count == None or count == 0:
 		# load the image file
