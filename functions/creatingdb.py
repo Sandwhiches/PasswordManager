@@ -1,6 +1,6 @@
 import sqlite3
 from sqlite3 import Error
-from Encryption_Functions import encrypted, hasher, decrypted, check_hash
+from functions.Encryption_Functions import *
 
 
 

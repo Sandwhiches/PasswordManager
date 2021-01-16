@@ -1,5 +1,5 @@
 from tkinter import *
-from creatingdb import checkpass, check_active, delete_user, get_email
+from functions.creatingdb import *
 import subprocess
 
 login = Tk()

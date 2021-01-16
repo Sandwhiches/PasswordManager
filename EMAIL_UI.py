@@ -1,7 +1,7 @@
 from tkinter import *
-from creatingdb import checkpass, check_active, get_email
+from functions.creatingdb import *
 import subprocess
-from EMAIL_AUTHENTICATION_NON_GUI import passcode_generation, email_authenticate
+from functions.EMAIL_AUTHENTICATION_NON_GUI import *
 
 login = Tk()
 login.title(f'PasswordManager\\User\\{check_active()}')

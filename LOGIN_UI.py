@@ -1,9 +1,7 @@
 from tkinter import *
-from creatingdb import show_users, createdb, activeuser, check_active
+from functions.creatingdb import *
 import subprocess
 from itertools import cycle
-from time import sleep
-import sys
 createdb()
 
 
@@ -55,7 +53,7 @@ def login(user):
 
 # tkinter UI:
 # Welcome to~
-labelframe = LabelFrame(root, text="Welcome to", font=('helevetica', 10), fg='#1ed760', bg= '#2a2a2a')
+labelframe = LabelFrame(root, text="Welcome to", bg = 'black')
 labelframe.pack(fill='both', expand = YES)
 # '#1ed760', '#00375d'
 # PasswordManager
@@ -68,7 +66,7 @@ welcome.pack(ipady = 5, ipadx = 1000, pady = (70, 0))
 frame2 = Frame(root, bg = 'white')
 frame2.place(anchor = 'c', relx = .5, rely = .7)
 
-images = ['user1.PNG', 'user2.PNG', 'user3.PNG', 'user4.PNG', 'user5.PNG']
+images = ['assets//user1.PNG', 'assets//user2.PNG', 'assets//user3.PNG', 'assets//user4.PNG', 'assets//user5.PNG']
 images = [PhotoImage(file = i) for i in images]
 
 usernames = show_users()
@@ -136,7 +134,7 @@ users = [(user1, icon1), (user2, icon2), (user3, icon3), (user4, icon4), (user5,
 
 
 
-createuser = PhotoImage(file = 'createuser.PNG')
+createuser = PhotoImage(file = 'assets//createuser.PNG')
 count = len(show_users())
 if count == None or count == 0:
     # load the image file

@@ -1,7 +1,7 @@
 from tkinter import *
-from creatingdb import add_user, activeuser, create_user_pass_table, check_users, check_emails
-from validate import passcheck, emailcheck
-from Encryption_Functions import createkey
+from functions.creatingdb import *
+from functions.validate import *
+from functions.Encryption_Functions import *
 import subprocess
 
 root = Tk()
