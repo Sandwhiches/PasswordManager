@@ -6,7 +6,6 @@ from functions.Encryption_Functions import *
 
 
 
-
 def createdb():
     try:
         # connecting to our database

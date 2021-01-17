@@ -4,8 +4,55 @@ import base64
 from cryptography.hazmat.backends import default_backend
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+import string
+import random
+from validate_email import validate_email
 
 
+
+
+def emailcheck(email, parent_variable):
+    if validate_email(email):
+        return True
+    parent_variable.set('Email must be in proper form')
+    return False
+
+def webcheck(web, parent_variable):
+    if web == '':
+        parent_variable.set('Enter website (Required)')
+        return False
+    parent_variable.set('Website')
+    return True
+
+def passcheck(passwd, parent_variable):
+    if passwd == '':
+        parent_variable.set('Enter Password (Required)')
+        return False
+    if len(passwd) < 10:
+        parent_variable.set('Password is too short (atleast 10 charas)')
+        return False
+    if not any(i.isdigit() for i in passwd) or not any(i.isalpha() for i in passwd):
+        parent_variable.set('Password must be alphanumeric')
+        return False
+    parent_variable.set('Password')
+    return True
+
+def pass_generator():
+    letters = list(string.ascii_letters)
+    digits = list(string.digits)
+    special = list(string.punctuation)
+    del special[6] ; del special[1]
+    random.seed()
+    passwd = ''
+    
+    for i in range(24):
+        random_letter = random.choice(letters)
+        random_digit = random.choice(digits)
+        random_special = random.choice(special)
+        l = [random_letter,random_digit,random_special]
+        passwd = passwd + random.choice(l)
+        
+    return passwd
 
 def hasher(text):
     salt = bytes('jojos','ascii')
