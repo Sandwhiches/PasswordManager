@@ -186,10 +186,12 @@ def open_signup():
 				add_user(entry1.get(), username2.get(), email.get())
 				activeuser(username2.get())
 				create_user_pass_table()
+				print(check_active)
+				
 				# next window
 				signup.destroy()
 				open_userlogin()
-
+			
 			if not emailcheck(email.get(), var2):
 				email_label.configure(fg = 'red')
 
@@ -243,7 +245,7 @@ def open_signup():
 				var1.set('Passwords match!')
 				label1.config( fg = 'light green')
 				y = True
-				signup.after(2000, check_pass)
+				# signup.after(2000, check_pass)
 
 			else:
 				var1.set('Passwords do not match')
@@ -632,7 +634,7 @@ def open_main_app():
 	# btext, bback = '#add8e6', '#001B2E'
 	lbtext, lbback = 'light green', '#161616'
 
-	colors = ['red', '#1ed760','#332d2d' ,'#b266b2' ,'#00375d' ,'#0087db' ,'#20b2aa' ,'#008080' ,'#1fa782' ,'#ffb6b6' ,'#142f3a' ,'#000000' ,'#ffffff' ,'#d7e1a0' ,'#46a8e4' ,'#0087db' ,'#34478b' ,'#d9b469' ,'#73edff' ,'#28adff' ,'#74caff' ,'#85ffdd' ,'#b8ffeb' ,'#bff7ff' ,'#ffc0cb' ,'#a070a0' ,'#8c198c' ,'#fff8e7' ,'#15fb00' ,'#d9b469' ,'#ecebdf' ,'#8b4516' ,'#fdf56d' ,'#f8a193' ,'#8b8991' ,'#849b96' ,'#ecebdf' ,'#d9b469' ,'#2554c7' ,'#43301d' ,'#403737' ,'#00375d' ,'#6e2c35' ,'#d8bfcc', 'white']
+	colors = ['black', 'red', '#1ed760','#332d2d' ,'#b266b2' ,'#00375d' ,'#0087db' ,'#20b2aa' ,'#008080' ,'#1fa782' ,'#ffb6b6' ,'#142f3a' ,'#000000' ,'#ffffff' ,'#d7e1a0' ,'#46a8e4' ,'#0087db' ,'#34478b' ,'#d9b469' ,'#73edff' ,'#28adff' ,'#74caff' ,'#85ffdd' ,'#b8ffeb' ,'#bff7ff' ,'#ffc0cb' ,'#a070a0' ,'#8c198c' ,'#fff8e7' ,'#15fb00' ,'#d9b469' ,'#ecebdf' ,'#8b4516' ,'#fdf56d' ,'#f8a193' ,'#8b8991' ,'#849b96' ,'#ecebdf' ,'#d9b469' ,'#2554c7' ,'#43301d' ,'#403737' ,'#00375d' ,'#6e2c35' ,'#d8bfcc', 'white']
 
 	headlabelsc = lambda : choice(colors)
 	buttonc = (lambda : choice(colors), lambda : choice(colors))
@@ -666,7 +668,10 @@ def open_main_app():
 		global slpasswd
 		global URL
 
-		user = mylist.get(mylist.curselection()).replace(' ', '').split('│')
+		try:
+			user = mylist.get(mylist.curselection()).replace(' ', '').split('│')
+		except:
+			return
 		if user[0] != '':
 			return
 		user.pop()
@@ -703,15 +708,17 @@ def open_main_app():
 			mylist.selection_clear(0, END)
 			return
 		mylist.selection_clear(0, END)
+		# changing to lower to make search case insensitive
+		search = username1.get().lower()
 		for i in range(mylist.size()):
-			web = mylist.get(i).split(' ')
-			web = [i for i in web if i != '']
-			if len(web) == 1:
-				continue
-			web = web[-3]
-			if web.startswith(username1.get()):
-				mylist.selection_set(i, i+1)
-				mylist.see(i)
+			if i%2:
+				# checking whether the website name starts with the value in username1 (case insensitive) and highlighting
+				if mylist.get(i).replace(' ', '').split('│')[-4].lower().startswith(search):
+					mylist.select_set(i, i)
+				# unhighlighting those that do not belong
+				else:
+					mylist.selection_clear(i, i+1)
+
 
 	def clipboard(chk):
 		global slpasswd
@@ -768,13 +775,12 @@ def open_main_app():
 
 
 	def reload():
-		global heading
+		global  heading
 		mylist.delete(0, END)
 		loop = tabulate(show_all(key), headers = ['SI.No', 'Username', 'Password', 'Website', 'Email', 'URL'], tablefmt='fancy_grid')
 		loop = loop.split('\n')
 		heading.set(loop[0] + '\n' + loop[1])
 		loop[2] = loop[2].replace('╞', '├').replace('╡', '┤').replace('═', '—').replace('╪', '┼')
-		print(loop[4])
 		for row in loop[2:]:
 			mylist.insert(END, row)
 			# mylist.insert(END, '____________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________')
@@ -953,7 +959,7 @@ def open_main_app():
 
 
 
-# open_login()
-open_main_app()
+open_login()
+# open_main_app
 
 mainloop()

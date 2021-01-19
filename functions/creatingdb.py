@@ -13,7 +13,7 @@ def createdb():
         c = conn.cursor()
         # Table which stores user info
         c.execute('''create table if not exists Email_Password(
-                Passwd text unique,  
+                Passwd text,  
                 User_acc_name text unique,
                 Email text unique
                 )''')
