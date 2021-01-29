@@ -1,7 +1,6 @@
 from tkinter import *
 from functions import *
 
-
 '''
 login window-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 '''
@@ -651,7 +650,7 @@ def open_main_app():
 	# Write following format for center screen
 	main_app.geometry("+{}+{}".format(x_Left, y_Top))
 	main_app.lift()
-	main_app.attributes("-topmost", True)
+	# main_app.attributes("-topmost", True)
 
 	key = createkey(check_active()[-1::-1] + 'N').decode()
 
@@ -728,7 +727,8 @@ def open_main_app():
 			main_app.clipboard_append(slpasswd)
 		else:
 			main_app.clipboard_clear()
-			main_app.clipboard_append(URL)
+			# main_app.clipboard_append(URL)
+			open_URL(URL)
 
 	def insert_record():
 		webcheck(website.get(), webch)
@@ -947,7 +947,7 @@ def open_main_app():
 	confirm1 = Button(labelframe, text = 'Copy password', width = 32, bg = bback, fg = btext, command = lambda : clipboard(1))
 	confirm1.grid(row = 20, column = 0, columnspan = 3, ipady = 3)
 
-	confirm5 = Button(labelframe, text = 'Copy URL', width = 32, bg = bback, fg = btext, command = lambda : clipboard(0))
+	confirm5 = Button(labelframe, text = 'Open URL', width = 32, bg = bback, fg = btext, command = lambda : clipboard(0))
 	confirm5.grid(row = 21, column = 0, columnspan = 3, ipady = 3)
 
 	confirm2 = Button(labelframe, text = 'Change Color Theme', width = 32, bg = bback, fg = btext, command = changecolor)
@@ -958,8 +958,6 @@ def open_main_app():
 
 
 
-
 open_login()
-# open_main_app
 
 mainloop()

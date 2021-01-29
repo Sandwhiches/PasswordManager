@@ -1,5 +1,6 @@
 import smtplib
 import random
+import webbrowser
 from validate_email import validate_email #make sure to have the python modules: py3ds and validate_email
 
 #needs to be kept in a seperate file (maybe binary file) and we must import it 
@@ -38,5 +39,8 @@ If this isn't you make sure that someone else isn't using your account!
     server.login(gmail_bot, gmail_password)
     server.sendmail(gmail_bot, usermail, email_text)
     server.close()
+
+def open_URL(url : str):
+    webbrowser.open(url)
 
 
